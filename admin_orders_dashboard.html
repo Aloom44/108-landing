@@ -418,6 +418,58 @@
         .btn-copy {
             background: linear-gradient(135deg, #475569 0%, #334155 100%);
             color: white;
+            transition: all 0.25s ease;
+        }
+
+        .btn-copy.copied-active {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+            color: white !important;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
+        }
+
+        .order-copied {
+            background: rgba(16, 185, 129, 0.06) !important;
+            border-right: 4px solid var(--success) !important;
+        }
+
+        .copy-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            margin-top: 4px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .copy-status-badge.status-copied {
+            background: rgba(16, 185, 129, 0.18);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.45);
+        }
+
+        .copy-status-badge.status-copied:hover {
+            background: rgba(16, 185, 129, 0.32);
+            border-color: #34d399;
+            transform: scale(1.03);
+        }
+
+        .copy-status-badge.status-not-copied {
+            background: rgba(148, 163, 184, 0.12);
+            color: #94a3b8;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+        }
+
+        .copy-status-badge.status-not-copied:hover {
+            background: rgba(148, 163, 184, 0.22);
+            color: #cbd5e1;
+            border-color: rgba(148, 163, 184, 0.45);
+            transform: scale(1.03);
         }
 
         .btn-view {
@@ -1058,7 +1110,7 @@
             font-size: 0.9rem;
             font-weight: 600;
         }
-    
+
         /* =========================================================
            Pagination Styles (Modern, Glassmorphism & Responsive)
            ========================================================= */
@@ -1271,7 +1323,6 @@
         .mobile-page-indicator {
             display: none;
         }
-
     </style>
 </head>
 
@@ -1324,28 +1375,13 @@
                 <input type="text" id="searchInput" placeholder="بحث بالاسم أو رقم الهاتف...">
                 <i class="fas fa-search"></i>
             </div>
-            <button class="btn btn-success" onclick="exportToCSV()">
-                <i class="fas fa-download"></i>
-                تصدير Excel
-            </button>
             <div class="filter-group">
-                <select id="productFilter" class="control-select" onchange="applyFilters()">
-                    <option value="all">كل الطلبات</option>
-                    <option value="oil">زيت 108 عشبة</option>
-                    <option value="karseell">Karseell</option>
-                </select>
-                <select id="exportFilter" class="control-select" onchange="applyFilters()">
+                <select id="copyFilter" class="control-select" onchange="applyFilters()">
                     <option value="all">جميع الطلبات</option>
-                    <option value="exported">مُضافة إلى Logexa ✓</option>
-                    <option value="not-exported">غير مُضافة</option>
+                    <option value="copied">الطلبات المنسوخة ✓</option>
+                    <option value="not-copied">الطلبات غير المنسوخة ✗</option>
                 </select>
             </div>
-            <button class="btn btn-export-to-system btn-compact" id="exportToSystemBtn"
-                onclick="exportSelectedToSystem()">
-                <i class="fas fa-truck"></i>
-                إضافة إلى Logexa
-                <span class="selected-count" id="selectedCount">0</span>
-            </button>
             <button class="btn btn-danger btn-compact" id="deleteSelectedBtn" onclick="deleteSelectedOrders()"
                 style="display: none;">
                 <i class="fas fa-trash-alt"></i>
@@ -1387,7 +1423,8 @@
         <!-- Pagination Controls -->
         <div class="pagination-container" id="paginationContainer" style="display: none;">
             <div class="pagination-info" id="paginationInfo">
-                <span>عرض <strong class="pagination-highlight" id="pageRangeText">0 - 0</strong> من إجمالي <strong class="pagination-highlight" id="pageTotalText">0</strong> طلب</span>
+                <span>عرض <strong class="pagination-highlight" id="pageRangeText">0 - 0</strong> من إجمالي <strong
+                        class="pagination-highlight" id="pageTotalText">0</strong> طلب</span>
                 <div class="page-size-wrapper">
                     <label for="pageSizeSelect">في الصفحة:</label>
                     <select id="pageSizeSelect" class="page-size-select" onchange="changePageSize(this.value)">
@@ -1436,8 +1473,8 @@
         }
 
         // Authentication System
-        const ADMIN_USERNAME = "Ahmed22";
-        const ADMIN_PASSWORD = "Aloom2022@";
+        const ADMIN_USERNAME = "aly";
+        const ADMIN_PASSWORD = "Aly2022@";
 
         async function checkAuthentication() {
             // Check if already authenticated in this session
@@ -1780,7 +1817,7 @@
         }
 
         // Load orders from Firebase Realtime Database
-                // =========================================================
+        // =========================================================
         // Data State & High-Performance Pagination Architecture
         // =========================================================
         let allOrdersCache = [];        // Raw orders from Firebase, strictly deduplicated
@@ -1998,28 +2035,111 @@
         setTimeout(() => { isInitialLoad = false; }, 2000);
 
         // =========================================================
+        // Copied Orders Persistence & State Management
+        // =========================================================
+        const COPIED_ORDERS_STORAGE_KEY = 'karseell_copied_orders_v1';
+
+        function getCopiedOrdersSet() {
+            try {
+                const stored = localStorage.getItem(COPIED_ORDERS_STORAGE_KEY);
+                return stored ? new Set(JSON.parse(stored)) : new Set();
+            } catch (e) {
+                console.error('Error reading copied orders:', e);
+                return new Set();
+            }
+        }
+
+        function saveCopiedOrdersSet(set) {
+            try {
+                localStorage.setItem(COPIED_ORDERS_STORAGE_KEY, JSON.stringify([...set]));
+            } catch (e) {
+                console.error('Error saving copied orders:', e);
+            }
+        }
+
+        function isOrderCopied(firebaseId) {
+            if (!firebaseId) return false;
+            return getCopiedOrdersSet().has(String(firebaseId));
+        }
+
+        function markOrderAsCopied(firebaseId) {
+            if (!firebaseId) return;
+            const set = getCopiedOrdersSet();
+            const idStr = String(firebaseId);
+            if (!set.has(idStr)) {
+                set.add(idStr);
+                saveCopiedOrdersSet(set);
+                updateOrderCopiedUI(firebaseId, true);
+                updateStats(allOrdersCache);
+            }
+        }
+
+        function toggleOrderCopied(firebaseId, event) {
+            if (event) event.stopPropagation();
+            if (!firebaseId) return;
+            const set = getCopiedOrdersSet();
+            const idStr = String(firebaseId);
+            let nowCopied = false;
+            if (set.has(idStr)) {
+                set.delete(idStr);
+                nowCopied = false;
+            } else {
+                set.add(idStr);
+                nowCopied = true;
+            }
+            saveCopiedOrdersSet(set);
+            updateOrderCopiedUI(firebaseId, nowCopied);
+            updateStats(allOrdersCache);
+
+            Swal.fire({
+                icon: nowCopied ? 'success' : 'info',
+                title: nowCopied ? 'تم التحديد: منسوخ ✓' : 'تم التحديد: غير منسوخ',
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 1500
+            });
+
+            const copyFilter = document.getElementById('copyFilter') ? document.getElementById('copyFilter').value : 'all';
+            if (copyFilter !== 'all') {
+                applyFiltersAndSearch({ resetPage: false });
+            }
+        }
+
+        function updateOrderCopiedUI(firebaseId, isCopied) {
+            const row = document.querySelector(`tr[data-order-id="${firebaseId}"]`);
+            if (row) {
+                row.classList.toggle('order-copied', isCopied);
+                const badge = row.querySelector('.copy-status-badge');
+                if (badge) {
+                    badge.className = `copy-status-badge ${isCopied ? 'status-copied' : 'status-not-copied'}`;
+                    badge.innerHTML = `<i class="fas ${isCopied ? 'fa-check-circle' : 'fa-circle'}"></i> ${isCopied ? 'منسوخ' : 'غير منسوخ'}`;
+                    badge.title = isCopied ? 'منسوخ (انقر لتغييره لغير منسوخ)' : 'غير منسوخ (انقر لتحديده كمنسوخ)';
+                }
+                const copyBtn = row.querySelector('.btn-copy');
+                if (copyBtn) {
+                    copyBtn.classList.toggle('copied-active', isCopied);
+                    copyBtn.innerHTML = `<i class="fas ${isCopied ? 'fa-check' : 'fa-copy'}"></i>`;
+                    copyBtn.title = isCopied ? 'تم نسخ هذا الطلب (انقر للنسخ مرة أخرى)' : 'نسخ بيانات الطلب بالكامل';
+                }
+            }
+        }
+
+        // =========================================================
         // Pipeline: Filters -> Search -> Sort -> Pagination -> Render
         // =========================================================
         function applyFiltersAndSearch({ resetPage = false } = {}) {
-            const productFilter = document.getElementById('productFilter') ? document.getElementById('productFilter').value : 'all';
-            const exportFilter = document.getElementById('exportFilter') ? document.getElementById('exportFilter').value : 'all';
+            const copyFilter = document.getElementById('copyFilter') ? document.getElementById('copyFilter').value : 'all';
             const searchInput = document.getElementById('searchInput');
             const searchTerm = searchInput ? searchInput.value.trim().toLowerCase() : '';
 
             let results = allOrdersCache;
 
-            // 1. Product Filter
-            if (productFilter === 'oil') {
-                results = results.filter(order => order.productType?.includes('زيت'));
-            } else if (productFilter === 'karseell') {
-                results = results.filter(order => order.productType?.includes('Karseell'));
-            }
-
-            // 2. Export Filter
-            if (exportFilter === 'exported') {
-                results = results.filter(order => order.exportedToSystem === true);
-            } else if (exportFilter === 'not-exported') {
-                results = results.filter(order => !order.exportedToSystem);
+            // 1. Copy Filter (منسوخ / غير منسوخ)
+            if (copyFilter === 'copied') {
+                results = results.filter(order => isOrderCopied(order.firebaseId));
+            } else if (copyFilter === 'not-copied') {
+                results = results.filter(order => !isOrderCopied(order.firebaseId));
             }
 
             // 3. Search Term
@@ -2110,11 +2230,11 @@
                     productColor = '#10b981';
                 }
 
-                const isExported = order.exportedToSystem === true;
+                const isCopied = isOrderCopied(order.firebaseId);
                 const isSelected = selectedOrderIds.has(order.firebaseId);
 
                 let rowClasses = [];
-                if (isExported) rowClasses.push('order-exported');
+                if (isCopied) rowClasses.push('order-copied');
                 if (isSelected) rowClasses.push('row-selected');
                 const rowClassAttr = rowClasses.length > 0 ? `class="${rowClasses.join(' ')}"` : '';
 
@@ -2144,16 +2264,23 @@
                     <td class="cell-select">
                         <input type="checkbox" class="order-checkbox" data-firebase-id="${order.firebaseId}" ${isSelected ? 'checked' : ''} onchange="handleOrderCheckbox(this, '${order.firebaseId}')">
                     </td>
-                    <td class="order-id cell-id">#${displayOrderNumber}${isExported ? '<span class="exported-badge">✓ تم الإضافة</span>' : ''}</td>
-                    <td class="cell-name" onclick="copyToClipboard('${safeName}', 'الاسم')" style="cursor: pointer;" title="انقر لنسخ الاسم">
+                    <td class="order-id cell-id">
+                        #${displayOrderNumber}
+                        <div>
+                            <span class="copy-status-badge ${isCopied ? 'status-copied' : 'status-not-copied'}" onclick="toggleOrderCopied('${order.firebaseId}', event)" title="${isCopied ? 'منسوخ (انقر لتغيير الحالة)' : 'غير منسوخ (انقر لتحديده كمنسوخ)'}">
+                                <i class="fas ${isCopied ? 'fa-check-circle' : 'fa-circle'}"></i> ${isCopied ? 'منسوخ' : 'غير منسوخ'}
+                            </span>
+                        </div>
+                    </td>
+                    <td class="cell-name" onclick="copyToClipboard('${safeName}', 'الاسم', '${order.firebaseId}')" style="cursor: pointer;" title="انقر لنسخ الاسم">
                         <strong>${order.name || '-'}</strong>
                     </td>
-                    <td class="phone cell-phone" style="cursor: pointer;" onclick="copyToClipboard('${phoneCopyText}', 'أرقام الهاتف')" title="انقر لنسخ أرقام الهاتف">
+                    <td class="phone cell-phone" style="cursor: pointer;" onclick="copyToClipboard('${phoneCopyText}', 'أرقام الهاتف', '${order.firebaseId}')" title="انقر لنسخ أرقام الهاتف">
                         <div style="font-weight: 700; color: var(--text-primary);">${phonePrimary}</div>
                         ${showSecondPhone ? `<div style="margin-top: 4px; padding-top: 4px; border-top: 1px dashed rgba(255, 255, 255, 0.15);"><span style="font-size: 0.85rem; color: #7dd3fc; font-weight: 600;">📱 ${phoneSecondary}</span></div>` : ''}
                     </td>
                     <td class="cell-governorate"><span class="gov-badge">${order.governorate || '-'}</span></td>
-                    <td class="cell-address" onclick="copyToClipboard('المحافظة: ${safeGov}\nالعنوان التفصيلي: ${safeAddress}', 'العنوان')" title="${order.governorate || '-'} - ${order.address || '-'} (انقر للنسخ)" style="cursor: pointer;"><span class="address-text">${order.address || '-'}</span></td>
+                    <td class="cell-address" onclick="copyToClipboard('المحافظة: ${safeGov}\nالعنوان التفصيلي: ${safeAddress}', 'العنوان', '${order.firebaseId}')" title="${order.governorate || '-'} - ${order.address || '-'} (انقر للنسخ)" style="cursor: pointer;"><span class="address-text">${order.address || '-'}</span></td>
                     <td class="cell-qty">
                         <div style="text-align: right;">
                             <div class="product-label" style="color: ${productColor}; font-weight: 600;">${order.productType || '💆 Karseell'}</div>
@@ -2167,10 +2294,10 @@
                         <strong style="font-size: 1.1rem; color: var(--success);">${totalPrice} ج</strong>
                         ${order.discountAmount > 0 ? `<br><small style="color: var(--text-muted); text-decoration: line-through;">${order.originalPrice} ج</small>` : ''}
                     </td>
-                    <td class="cell-notes" onclick="copyToClipboard('${safeNotes}', 'الملاحظات')" style="cursor: pointer; font-size: 0.85rem; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${order.notes || 'لا توجد ملاحظات'} (انقر للنسخ)">${order.notes ? '📝 ' + order.notes : '<span style="opacity: 0.4;">-</span>'}</td>
+                    <td class="cell-notes" onclick="copyToClipboard('${safeNotes}', 'الملاحظات', '${order.firebaseId}')" style="cursor: pointer; font-size: 0.85rem; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${order.notes || 'لا توجد ملاحظات'} (انقر للنسخ)">${order.notes ? '📝 ' + order.notes : '<span style="opacity: 0.4;">-</span>'}</td>
                     <td class="actions cell-actions">
-                        <button class="btn btn-copy btn-small" onclick="copyOrderSummary(${pageIndex})" title="نسخ بيانات الطلب بالكامل">
-                            <i class="fas fa-copy"></i>
+                        <button class="btn btn-copy btn-small ${isCopied ? 'copied-active' : ''}" onclick="copyOrderSummary(${pageIndex})" title="${isCopied ? 'تم نسخ هذا الطلب (انقر للنسخ مرة أخرى)' : 'نسخ بيانات الطلب بالكامل'}">
+                            <i class="fas ${isCopied ? 'fa-check' : 'fa-copy'}"></i>
                         </button>
                         <button class="btn btn-view btn-small" onclick="viewDetails(${pageIndex}, ${displayOrderNumber})" title="عرض التفاصيل">
                             <i class="fas fa-eye"></i>
@@ -2342,7 +2469,8 @@
                 `الملاحظات: ${order.notes || '-'}`
             ].join('\n');
 
-            copyToClipboard(summary, 'بيانات الطلب كاملة');
+            copyToClipboard(summary, 'بيانات الطلب كاملة', order.firebaseId);
+            markOrderAsCopied(order.firebaseId);
         }
 
         // Update statistics cards
@@ -2354,11 +2482,11 @@
 
             if (totalEl) totalEl.textContent = orders.length.toLocaleString();
 
-            const newOrdersCount = orders.filter(order => !order.exportedToSystem).length;
-            if (newOrdersEl) newOrdersEl.textContent = newOrdersCount.toLocaleString();
+            const uncopiedCount = orders.filter(order => !isOrderCopied(order.firebaseId)).length;
+            if (newOrdersEl) newOrdersEl.textContent = uncopiedCount.toLocaleString();
 
             if (card && pulse) {
-                if (newOrdersCount > 0) {
+                if (uncopiedCount > 0) {
                     card.classList.add('has-new');
                     pulse.classList.add('active');
                 } else {
@@ -2656,7 +2784,10 @@
         }
 
         // Copy text to clipboard
-        function copyToClipboard(text, fieldName) {
+        function copyToClipboard(text, fieldName, firebaseId = null) {
+            if (firebaseId) {
+                markOrderAsCopied(firebaseId);
+            }
             navigator.clipboard.writeText(text).then(() => {
                 Swal.fire({
                     icon: 'success',
@@ -3170,8 +3301,8 @@
                 });
             }
         }
-    
-</script>
+
+    </script>
 </body>
 
 </html>
