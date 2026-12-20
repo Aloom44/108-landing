@@ -8,15 +8,16 @@
   <meta name="description"
     content="وداعاً للشعر التالف والهايش مع مجموعة كارسيل كولاجين الطبيعية – ماسك + سيروم لعلاج التلف، التقصف والهيشان في أيام قليلة فقط." />
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="https://i.ibb.co/1fHj8NND/cropped-karseell-logo-400x100-1.png" />
-  <link rel="shortcut icon" type="image/png" href="https://i.ibb.co/1fHj8NND/cropped-karseell-logo-400x100-1.png" />
+  <!-- Favicon & Preload Hero Image -->
+  <link rel="icon" type="image/png" href="./assets/karseell-logo.png" />
+  <link rel="shortcut icon" type="image/png" href="./assets/karseell-logo.png" />
+  <link rel="preload" as="image" href="./assets/hero-slide-1.webp" fetchpriority="high" />
 
   <!-- OG -->
   <meta property="og:title" content="كارسيل كولاجين – وداعاً للشعر التالف" />
   <meta property="og:description" content="ماسك + سيروم كولاجين وأرجان طبيعي لترميم الشعر وإرجاع اللمعة والنعومة." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://i.ibb.co/fzXzcyzV/Whats-App-Image-2025-11-10-at-03-45-56-5c1b868c.jpg" />
+  <meta property="og:image" content="https://karsell.store/mask_and_surem/assets/og-share.jpg" />
 
   <!-- Meta Pixel Code -->
   <script>
@@ -2780,6 +2781,45 @@
     .review-card figcaption { margin-top: 12px; font-weight: 800; color: #C2410C; font-size: 15px; }
     .swiper-testimonials { padding-bottom: 36px; }
     .swiper-testimonials .swiper-pagination-bullet-active { background: #EA580C; }
+    /* شارات الثقة والأصالة في الهيرو + صندوق الطمأنينة قبل التأكيد */
+    .hero-trust-line { gap: 8px; margin-top: 4px; }
+    .hero-trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ECFDF5;
+      border: 1.5px solid #86EFAC;
+      color: #166534;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .hero-faq-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #7C4A03;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+    }
+    .order-warning {
+      background: linear-gradient(135deg, #F0FDF4 0%, #FFFDF8 100%);
+      border: 2px solid #86EFAC;
+    }
+    .order-warning::before { background: #16A34A; animation: none; }
+    .order-warning-header {
+      background: #ECFDF5;
+      border-color: #86EFAC;
+    }
+    .order-warning-icon { animation: none; filter: none; font-size: 30px; }
+    .order-warning-body { border-color: #86EFAC; background: #FFFFFF; }
   </style>
 </head>
 
@@ -2790,7 +2830,7 @@
     <div class="container">
       <nav class="nav">
         <div class="logo">
-          <img src="https://i.ibb.co/1fHj8NND/cropped-karseell-logo-400x100-1.png" alt="Karseell Egypt"
+          <img src="./assets/karseell-logo.png" alt="Karseell Egypt" fetchpriority="high" decoding="async"
             style="height: 45px; width: auto;">
         </div>
         <button class="btn btn-primary" onclick="scrollToOrder()" style="font-size: 1.1rem; padding: 12px 28px;">
@@ -2829,17 +2869,22 @@
           </div>
 
           <div class="hero-cta-row">
-            <button class="btn btn-primary" onclick="scrollToOrder()"
+            <button class="btn btn-primary" onclick="selectHeroOffer(2)" type="button"
               style="background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%); box-shadow: 0 6px 16px rgba(234, 88, 12, 0.22); border: none;">
               احصلي على عرض 2 بوكس بسعر بوكس واحد الآن
             </button>
-            <button class="btn btn-outline" onclick="scrollToFaq()" type="button"
+            <button class="btn btn-outline" onclick="scrollToVerify()" type="button"
               style="background: linear-gradient(135deg, #FFFDF8 0%, #FFF1D6 100%); border: 2px solid #E0A526; color: #3B2416; font-weight: 700; box-shadow: 0 4px 15px rgba(224, 165, 38, 0.3);">
-              عندك أسئلة؟ اقري هنا
+              🔍 علامات المنتج الأصلي (تأكدي بنفسك)
             </button>
           </div>
           <div class="hero-trust-line">
-            ✔ الدفع عند الاستلام ✔ معاينة قبل الدفع ✔ شحن مجاني على 2 و3 بوكس
+            <span class="hero-trust-pill">🛡️ أصلي 100% بالباركود والعلامة المائية</span>
+            <span class="hero-trust-pill">👀 معاينة الطلب قدام المندوب قبل الدفع</span>
+            <span class="hero-trust-pill">🚚 الدفع عند الاستلام + شحن مجاني لـ 2 و3 بوكس</span>
+          </div>
+          <div>
+            <button type="button" class="hero-faq-link" onclick="scrollToFaq()">عندك أسئلة عن الاستخدام أو التوصيل؟ اقري الأسئلة الشائعة</button>
           </div>
 
         </div>
@@ -2852,15 +2897,16 @@
 
             <div class="carousel-inner" id="carouselInner">
               <div class="carousel-item active">
-                <img src="https://i.ibb.co/Y4bnRN4z/karseell-collagen-hair-maskhair-oil-set-8.png"
+                <img src="./assets/hero-slide-1.webp" fetchpriority="high" decoding="async"
                   alt="مجموعة كارسيل كولاجين ماسك وسيروم" />
               </div>
               <div class="carousel-item">
-                <img src="https://i.ibb.co/fzXzcyzV/Whats-App-Image-2025-11-10-at-03-45-56-5c1b868c.jpg"
+                <img src="./assets/hero-slide-2.webp" loading="lazy" decoding="async"
                   alt="كارسيل كولاجين - صورة المنتج" />
               </div>
               <div class="carousel-item">
-                <img src="https://i.ibb.co/fzvKjnzm/71-Jl0-PLe7s-L-768x1024.png" alt="كارسيل كولاجين - تفاصيل المنتج" />
+                <img src="./assets/hero-slide-3.webp" loading="lazy" decoding="async"
+                  alt="كارسيل كولاجين - تفاصيل المنتج" />
               </div>
             </div>
           </div>
@@ -2901,8 +2947,7 @@
           </div>
         </div>
         <div class="ba-video">
-          <video controls autoplay muted loop playsinline preload="metadata" poster="/mask_and_surem/video-poster.jpg">
-            <source src="https://f.top4top.io/m_3688uljsx1.mp4" type="video/mp4">
+          <video id="baVideo" controls muted loop playsinline preload="none" poster="./video-poster.jpg" data-src="./assets/before-after.mp4">
             متصفحك لا يدعم عرض الفيديو
           </video>
         </div>
@@ -2911,7 +2956,7 @@
   </section>
 
   <!-- VERIFICATION SECTION -->
-  <section class="sec" style="background: linear-gradient(180deg, #fff 0%, #FFF9F0 100%);">
+  <section class="sec" id="verify" style="background: linear-gradient(180deg, #fff 0%, #FFF9F0 100%);">
     <div class="container">
       <h2 class="sec-title">كيف تتأكد أن منتج Karseell أصلي؟</h2>
       <p class="sec-sub">تحققي من العلامات التالية لضمان حصولك على النسخة الأصلية</p>
@@ -2921,8 +2966,8 @@
           <div class="swiper-slide">
             <div class="verify-card">
               <div class="verify-img-wrapper">
-                <a href="https://i.ibb.co/Q7YBFXzC/image.webp" data-fancybox="verify">
-                  <img src="https://i.ibb.co/Q7YBFXzC/image.webp" alt="حفر على الغطاء">
+                <a href="./assets/verify-cap-logo.webp" data-fancybox="verify">
+                  <img src="./assets/verify-cap-logo.webp" alt="حفر على الغطاء" loading="lazy" decoding="async">
                 </a>
               </div>
               <h3>شعار محفور على الغطاء</h3>
@@ -2933,8 +2978,8 @@
           <div class="swiper-slide">
             <div class="verify-card">
               <div class="verify-img-wrapper">
-                <a href="https://i.ibb.co/FQVXZbw/image.webp" data-fancybox="verify">
-                  <img src="https://i.ibb.co/FQVXZbw/image.webp" alt="الباركود">
+                <a href="./assets/verify-barcode.webp" data-fancybox="verify">
+                  <img src="./assets/verify-barcode.webp" alt="الباركود" loading="lazy" decoding="async">
                 </a>
               </div>
               <h3>الباركود الأصلي</h3>
@@ -2945,8 +2990,8 @@
           <div class="swiper-slide">
             <div class="verify-card">
               <div class="verify-img-wrapper">
-                <a href="https://i.ibb.co/xqkchK97/image.webp" data-fancybox="verify">
-                  <img src="https://i.ibb.co/xqkchK97/image.webp" alt="العلامة المائية">
+                <a href="./assets/verify-watermark.webp" data-fancybox="verify">
+                  <img src="./assets/verify-watermark.webp" alt="العلامة المائية" loading="lazy" decoding="async">
                 </a>
               </div>
               <h3>العلامة المائية الأصلية</h3>
@@ -2957,8 +3002,8 @@
           <div class="swiper-slide">
             <div class="verify-card">
               <div class="verify-img-wrapper">
-                <a href="https://i.ibb.co/XZkM26Jd/image.webp" data-fancybox="verify">
-                  <img src="https://i.ibb.co/XZkM26Jd/image.webp" alt="تاريخ الإنتاج والانتهاء">
+                <a href="./assets/verify-expiry.webp" data-fancybox="verify">
+                  <img src="./assets/verify-expiry.webp" alt="تاريخ الإنتاج والانتهاء" loading="lazy" decoding="async">
                 </a>
               </div>
               <h3>تاريخ الإنتاج والانتهاء</h3>
@@ -3174,17 +3219,17 @@
 
             <div class="order-warning">
               <div class="order-warning-header">
-                <div class="order-warning-icon">⚠️</div>
+                <div class="order-warning-icon">🛡️</div>
                 <div class="order-warning-content">
-                  <h4>وصولك للطلب يكمّل الفرحة.. شكراً لثقتك</h4>
+                  <h4>ضمان الأصالة والمعاينة قبل الدفع</h4>
                 </div>
               </div>
               <div class="order-warning-body">
                 <p>
-                  بنجهز طلبك بكل حب علشان يوصل بأفضل حالة
+                  <strong>حقك مضمون 100%:</strong> تقدري تعايني الأوردر وتتأكدي من عدد البوكسات، الشعار المحفور، والباركود الأصلي قدام المندوب قبل ما تدفعي أي جنيه.
                 </p>
-                <p style="margin-top: 10px;">
-                  لو كنتي جاهزة للاستلام، دوسي تأكيد وهنبقى معاكي خطوة بخطوة.
+                <p style="margin-top: 8px;">
+                  دوسي <strong>"تأكيد طلبي الآن"</strong> وهنجهز طلبك فوراً ونتابع معاكي لحد باب البيت.
                 </p>
               </div>
             </div>
@@ -3267,8 +3312,8 @@
               للمندوب. احنا واثقين في جودة منتجاتنا 🌟
               <br><br>
               <strong>شوفي الباركود الأصلي على المنتج:</strong><br>
-              <a href="https://ibb.co/Mz6fwDV" target="_blank" style="display: inline-block; margin-top: 10px;">
-                <img src="https://i.ibb.co/FQVXZbw/image.webp" alt="الباركود الأصلي لمنتج كارسيل"
+              <a href="./assets/verify-barcode.webp" data-fancybox="faq-verify" style="display: inline-block; margin-top: 10px;">
+                <img src="./assets/verify-barcode.webp" alt="الباركود الأصلي لمنتج كارسيل" loading="lazy" decoding="async"
                   style="max-width: 250px; height: auto; border: 2px solid #F2C14E; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
               </a>
             </div>
@@ -3280,8 +3325,9 @@
           </div>
           <div class="faq-a">
             <div class="faq-a-content">
-              طبعاً! <strong>الاسترجاع متاح في خلال 3 أيام</strong> من تاريخ الاستلام، <strong>بشرط أن يكون المنتج مغلق
-              كما هو بحالته الأصلية</strong> (غير مفتوح أو مستخدم).
+              عشان دي منتجات عناية شخصية بتلمس شعرك مباشرة، وحفاظاً على صحتك وصحة كل عميلة، <strong>غير متاح الاسترجاع
+              بعد الاستلام نهائياً في أي حال من الأحوال (حتى لو المنتج لسه مقفول)</strong>. ونتمنى تقدّري ده، لأنه
+              مينفعش نهائياً نبعت لحضرتك طلب حد تاني استرجعه.
               <br><br>
               <strong>ولو البوكس وصلك ناقص</strong>، كلمينا على واتساب <strong>وهنستبدلهولك</strong>.
               <br><br>
@@ -3455,9 +3501,27 @@
       const el = document.getElementById("order");
       if (el) el.scrollIntoView({ behavior: "smooth" });
     }
+    function scrollToVerify() {
+      const el = document.getElementById("verify");
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
     function scrollToFaq() {
       const el = document.getElementById("faq");
       if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+    function selectHeroOffer(boxes) {
+      const targetBoxes = boxes || 2;
+      applyOffer(targetBoxes, null);
+      const offer = BOX_OFFERS[Math.min(targetBoxes, 3)];
+      if (offer) {
+        trackEvent('SelectOffer', {
+          offer_name: offer.name,
+          quantity: targetBoxes,
+          value: Number(selectedProductPrice) || 1200,
+          currency: 'EGP'
+        });
+      }
+      scrollToOrder();
     }
 
     // Carousel functionality - Simple version
@@ -3747,12 +3811,13 @@
     function triggerViewContent() {
       if (viewContentTracked) return;
       viewContentTracked = true;
+      const currentTotals = getOrderTotals();
       trackEvent('ViewContent', {
         content_name: 'Karseell Hair Set',
         content_category: 'Hair Care',
         content_ids: ['karseell-set'],
         content_type: 'product',
-        value: 650,
+        value: currentTotals ? currentTotals.total : 1200,
         currency: 'EGP'
       });
     }
@@ -3766,9 +3831,10 @@
       if (initiateCheckoutTracked) return;
       initiateCheckoutTracked = true;
 
-      const offerName = document.getElementById('offer_type')?.value || selectedProductName || 'Karseell Hair Set';
-      const offerPrice = Number(document.getElementById('offer_price')?.value) || Number(selectedProductPrice) || 650;
-      const quantity = parseInt(document.getElementById('quantity')?.value, 10) || 1;
+      const t = getOrderTotals();
+      const offerName = document.getElementById('offer_type')?.value || (t ? t.offer.name : selectedProductName) || BOX_OFFERS[2].name;
+      const offerPrice = (t ? t.total : 0) || Number(document.getElementById('offer_price')?.value) || Number(selectedProductPrice) || 1200;
+      const quantity = (t ? t.boxes : 0) || parseInt(document.getElementById('quantity')?.value, 10) || 2;
 
       trackEvent('InitiateCheckout', {
         content_name: offerName,
@@ -3779,8 +3845,11 @@
       });
     }
 
-    // Attach listeners for InitiateCheckout to fire strictly on user interaction with order form fields
+    // تحديد عرض 2 بوكس (الأكثر طلباً) افتراضياً عند فتح الصفحة لمنع خطأ عدم اختيار عرض، وتفعيل تتبع الفورم
     document.addEventListener('DOMContentLoaded', function () {
+      if (!selectedBoxes) {
+        applyOffer(2, null);
+      }
       const orderForm = document.getElementById('orderForm');
       if (orderForm) {
         const interactiveInputs = orderForm.querySelectorAll('input:not([type="hidden"]), select, textarea');
@@ -3859,27 +3928,14 @@
         return;
       }
 
-      // Get offer data from hidden inputs
+      // Get offer data from hidden inputs (ضمان وجود عرض افتراضي لو لم يتم التحديد لأي سبب بدون إيقاف العميلة)
+      if (!document.getElementById('offer_type').value || !document.getElementById('offer_price').value) {
+        const fallbackBoxes = parseInt(document.getElementById('quantity')?.value, 10) || 2;
+        applyOffer(fallbackBoxes, null);
+      }
       const offerType = document.getElementById('offer_type').value;
       const offerPrice = document.getElementById('offer_price').value;
-      const quantity = String(selectedBoxes || 1); // عدد البوكسات الإجمالي
-
-      // Check if offer is selected
-      if (!offerType || !offerPrice) {
-        Swal.fire({
-          title: '⚠️ لم تختاري عرض بعد',
-          text: 'برجاء اختيار العرض المطلوب من الأعلى أولاً',
-          icon: 'warning',
-          confirmButtonText: 'تمام',
-          confirmButtonColor: '#EA580C'
-        });
-        // Scroll to products section
-        document.querySelector('.offers-row').scrollIntoView({
-          behavior: 'smooth',
-          block: 'center'
-        });
-        return;
-      }
+      const quantity = String(selectedBoxes || 2); // عدد البوكسات الإجمالي
 
       const formData = new FormData(this);
 
@@ -3943,11 +3999,19 @@
 
       try {
         let logexaOrderCode = null;
+        let logexaOrderNumericId = null;
         let logexaCapiEventId = null; // event_id حدث Purchase من Logexa (logexa_order_<id>) لدمج المتصفح مع السيرفر
+        let logexaCapiSkipped = false;
         let orderConfirmed = false;
         let networkFailedOrTimedOut = false;
 
         const _attr = (typeof window.getLogexaAttribution === 'function') ? window.getLogexaAttribution() : {};
+        const _getCookie = function (name) {
+          const m = document.cookie.match(new RegExp('(?:^|; )' + name.replace(/([.$?*|{}()[\]\\/+^])/g, '\\$1') + '=([^;]*)'));
+          return m ? decodeURIComponent(m[1]) : null;
+        };
+        const _fbp = _getCookie('_fbp');
+        const _fbc = _getCookie('_fbc') || (_attr.click_id && (_attr.source_channel === 'facebook') ? ('fb.1.' + now.getTime() + '.' + _attr.click_id) : null);
 
         // Primary: Direct HTTPS POST to Logexa Shipping System Intake API
         const logexaPayload = {
@@ -3975,6 +4039,8 @@
           utm_ad: _attr.utm_ad || null,
           landing_page: 'mask_and_surem',
           click_id: _attr.click_id || null,
+          fbp: _fbp,
+          fbc: _fbc,
           referrer_url: _attr.referrer_url || document.referrer || null,
           date: dateStr,
           time: timeStr,
@@ -4000,8 +4066,11 @@
           if (logexaRes.ok) {
             const logexaData = await logexaRes.json();
             if (logexaData && logexaData.success && Array.isArray(logexaData.imported_orders) && logexaData.imported_orders.length > 0) {
-              logexaOrderCode = logexaData.imported_orders[0].order_code;
-              logexaCapiEventId = logexaData.imported_orders[0].capi_event_id || logexaData.capi_event_id || null;
+              const firstImported = logexaData.imported_orders[0];
+              logexaOrderCode = firstImported.order_code;
+              logexaOrderNumericId = firstImported.id || firstImported.order_id || null;
+              logexaCapiEventId = firstImported.capi_event_id || logexaData.capi_event_id || null;
+              logexaCapiSkipped = (firstImported.capi_sent === false || logexaData.capi_sent === false);
               orderConfirmed = true;
               console.log('✅ [Logexa] Order synced with code:', logexaOrderCode);
             } else {
@@ -4035,7 +4104,9 @@
               const verifyData = await verifyRes.json();
               if (verifyData && verifyData.success && verifyData.exists && verifyData.order_code) {
                 logexaOrderCode = verifyData.order_code;
+                logexaOrderNumericId = verifyData.order_id || verifyData.id || null;
                 logexaCapiEventId = verifyData.capi_event_id || null;
+                logexaCapiSkipped = (verifyData.capi_sent === false);
                 orderConfirmed = true;
                 console.log('✅ [Logexa] Order confirmed via idempotency verification:', logexaOrderCode);
               }
@@ -4082,25 +4153,29 @@
             sessionStorage.setItem(sessionKey, 'true');
           } catch (e) {}
 
-          // Step 3: Track Lead ONLY after confirmed Logexa persistence
-          trackEvent('Lead', {
-            content_name: orderData.product,
-            value: finalPrice,
-            currency: 'EGP',
-            order_id: effectiveOrderId
-          }, { eventID: 'lead_' + effectiveOrderId });
+          // تم إلغاء إرسال حدث Lead المكرر مع الطلب لمنع تضاعف التحويلات والقيمة في مدير إعلانات ميتا، والاكتفاء بحدث Purchase الموحد
+          const resolvedPurchaseEventId = logexaCapiEventId
+            || (logexaOrderNumericId ? ('logexa_order_' + logexaOrderNumericId) : null)
+            || ((logexaCapiSkipped || networkFailedOrTimedOut) ? ('logexa_order_' + effectiveOrderId) : null);
 
-          // Purchase مرة واحدة بنفس event_id حدث السيرفر (Logexa CAPI يرسله لحظة إنشاء الطلب) فيدمجهما فيسبوك كعملية شراء واحدة.
-          // بدون event_id من السيرفر لا يُطلق إطلاقاً حتى لا يتضاعف الحدث.
-          if (logexaCapiEventId && typeof fbq === 'function') {
+          if (resolvedPurchaseEventId && typeof fbq === 'function') {
+            try {
+              const cleanPh = String(orderData.phone || '').replace(/\D/g, '');
+              if (cleanPh.length === 11 && cleanPh.startsWith('01')) {
+                fbq('init', '25914318858170088', { ph: '2' + cleanPh, country: 'eg' });
+              }
+            } catch (amErr) {}
+
             fbq('track', 'Purchase', {
               content_name: orderData.product,
+              content_ids: ['karseell-set'],
+              content_type: 'product',
               value: Number(finalPrice) || 0,
               currency: 'EGP',
-              num_items: packageQuantity, // عدد البوكسات (زي InitiateCheckout)
+              num_items: packageQuantity,
               order_id: effectiveOrderId
-            }, { eventID: logexaCapiEventId });
-            console.log('✅ Pixel Purchase (dedup eventID):', logexaCapiEventId);
+            }, { eventID: resolvedPurchaseEventId });
+            console.log('✅ Pixel Purchase (dedup eventID):', resolvedPurchaseEventId);
           }
         }
 
@@ -4142,20 +4217,10 @@
           }
         });
 
-        // Step 6: Reset form and selection state ONLY on verified success
+        // Step 6: Reset form and restore default 2-box selection ONLY on verified success
         this.reset();
-        selectedProduct = null;
-        selectedProductName = '';
-        selectedProductPrice = 0;
-        selectedShippingCost = 0;
-        selectedBoxes = 0;
         initiateCheckoutTracked = false;
-        document.getElementById('selectedOfferDisplay').style.display = 'none';
-        document.getElementById('offer_type').value = '';
-        updatePrice();
-        document.querySelectorAll('.product-card, .offer-card').forEach(card => {
-          card.classList.remove('selected');
-        });
+        applyOffer(2, null);
 
       } catch (error) {
         console.error('❌ Error during order creation:', error.message || error);
@@ -4470,7 +4535,32 @@
         });
       }
 
-      // Intercept any click on wa.me / api.whatsapp.com to ensure dynamic modals always have the reference code
+      let lastWhatsAppContactTs = 0;
+      function trackWhatsAppContact(rawUrl) {
+        const nowTs = Date.now();
+        if (nowTs - lastWhatsAppContactTs < 2000) return;
+        const decoded = decodeURIComponent(String(rawUrl || ''));
+        // استثناء رسائل إلغاء أو تعديل الطلبات السابقة حتى لا تُحسب كعميل جديد في الإعلانات
+        if (decoded.includes('أرغب في إلغاء طلبي') || decoded.includes('أرغب في تعديل طلبي')) return;
+        lastWhatsAppContactTs = nowTs;
+        if (typeof trackEvent === 'function') {
+          trackEvent('Contact', {
+            content_name: 'WhatsApp Inquiry - Karseell Set',
+            content_category: 'WhatsApp',
+            value: Number(selectedProductPrice) || 1200,
+            currency: 'EGP'
+          });
+        } else if (typeof fbq === 'function') {
+          fbq('track', 'Contact', {
+            content_name: 'WhatsApp Inquiry - Karseell Set',
+            content_category: 'WhatsApp',
+            value: 1200,
+            currency: 'EGP'
+          });
+        }
+      }
+
+      // Intercept any click on wa.me / api.whatsapp.com to ensure dynamic modals always have the reference code + fire Pixel Contact
       document.addEventListener('click', function (e) {
         const link = e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
         if (link) {
@@ -4485,6 +4575,7 @@
               link.href = url.toString();
             }
           } catch (err) {}
+          trackWhatsAppContact(link.href);
         }
       }, true);
 
@@ -4503,6 +4594,7 @@
               url = parsedUrl.toString();
             }
           } catch (err) {}
+          trackWhatsAppContact(url);
         }
         return origOpen.call(window, url, target, features);
       };
@@ -4535,6 +4627,41 @@
         wa.classList.toggle('wa-hidden', visible.size > 0 && window.matchMedia('(max-width: 900px)').matches);
       }, { threshold: 0 });
       targets.forEach(function (t) { io.observe(t); });
+    })();
+
+    // تحميل وتشغيل فيديو (قبل وبعد) فقط عند اقتراب الزائرة من القسم حتى لا يستهلك الباقة أو يبطئ فتح الإعلان
+    (function () {
+      const video = document.getElementById('baVideo');
+      if (!video) return;
+      let loaded = false;
+      function loadAndPlay() {
+        if (loaded) return;
+        loaded = true;
+        const src = video.getAttribute('data-src');
+        if (src) {
+          video.src = src;
+          video.load();
+          const playPromise = video.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(function () {});
+          }
+        }
+      }
+      video.addEventListener('click', loadAndPlay, { once: true });
+      video.addEventListener('play', loadAndPlay, { once: true });
+      if ('IntersectionObserver' in window) {
+        const vio = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              loadAndPlay();
+              vio.disconnect();
+            }
+          });
+        }, { rootMargin: '250px 0px' });
+        vio.observe(video);
+      } else {
+        window.addEventListener('load', loadAndPlay, { once: true });
+      }
     })();
   </script>
 </body>
