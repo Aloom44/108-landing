@@ -3023,17 +3023,110 @@
       border: none;
       padding: 0;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-    }
-    .hero-product-stage img {
+      min-width: 0;
       width: 100%;
-      max-width: 470px;
+    }
+    .hero-gallery-swiper {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .hero-slide-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F4EEE2;
+    }
+    .hero-slide-card a {
+      display: block;
+      width: 100%;
+      cursor: zoom-in;
+    }
+    .hero-product-stage .hero-main-img {
+      width: 100%;
+      max-width: 460px;
       height: auto;
       aspect-ratio: 1 / 1;
       object-fit: contain;
       display: block;
       margin: 0 auto;
+      padding-top: 18px;
+    }
+    .hero-real-badge {
+      position: absolute;
+      top: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.94);
+      color: #6B1D2B;
+      border: 1px solid rgba(107, 29, 43, 0.24);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.06);
+      pointer-events: none;
+    }
+    .hero-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+      max-width: 430px;
+      margin: 8px auto 0;
+    }
+    .hero-thumb-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid #D1D5DB;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: right;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      min-width: 0;
+    }
+    .hero-thumb-btn:hover {
+      background: #FFFFFF;
+      border-color: #9CA3AF;
+    }
+    .hero-thumb-btn.is-active {
+      background: #FFFFFF;
+      border: 1.5px solid #6B1D2B;
+      box-shadow: 0 2px 8px rgba(107, 29, 43, 0.1);
+    }
+    .hero-thumb-btn img {
+      width: 40px !important;
+      height: 40px !important;
+      max-width: 40px !important;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      border-radius: 6px;
+      background: #F4EEE2;
+      flex-shrink: 0;
+      margin: 0 !important;
+    }
+    .hero-thumb-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #374151;
+      display: block;
+      overflow: hidden;
+    }
+    .hero-thumb-btn.is-active .hero-thumb-label {
+      color: #6B1D2B;
     }
 
     /* قسم قبل وبعد + بلوك الفيديو 9:16 */
@@ -3562,7 +3655,13 @@
       .hero-cta-row .btn-primary { width: 100%; }
       .hero-verify-minor { text-align: center; font-size: 13.5px; }
       .hero-meta-bar { gap: 6px 10px; font-size: 13px; }
-      .hero-product-stage img { max-width: 310px; }
+      .hero-product-stage .hero-main-img { max-width: 310px; }
+      .hero-gallery-swiper { max-width: 320px; }
+      .hero-thumbs { max-width: 340px; gap: 6px; margin-top: 6px; }
+      .hero-thumb-btn { padding: 5px 6px; gap: 5px; }
+      .hero-thumb-btn img { width: 34px !important; height: 34px !important; max-width: 34px !important; }
+      .hero-thumb-label { font-size: 10.5px; line-height: 1.25; }
+      .hero-real-badge { font-size: 11.5px; padding: 3px 12px; top: 0; }
       .sec { padding: 36px 0; }
       .sec-sub, .order-sub { font-size: 16px !important; margin-bottom: 18px; }
       .burgundy-pillars { grid-template-columns: 1fr; gap: 16px; }
@@ -3645,8 +3744,51 @@
         </div>
 
         <div class="hero-product-stage">
-          <img src="./assets/hero-product-cream.webp" width="960" height="960" fetchpriority="high" decoding="async"
-            alt="مجموعة كارسيل كولاجين ماسك وسيروم" />
+          <div class="swiper hero-gallery-swiper" aria-label="صور مجموعة كارسيل الأصلية">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <div class="hero-slide-card">
+                  <a href="./assets/hero-product-cream.webp" data-fancybox="hero-gallery" data-caption="مجموعة كارسيل الأصلية — ماسك الكولاجين 500 مل + سيروم الأرجان 50 مل">
+                    <img class="hero-main-img" src="./assets/hero-product-cream.webp" width="960" height="960" fetchpriority="high" decoding="async"
+                      alt="مجموعة كارسيل كولاجين ماسك وسيروم" />
+                  </a>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="hero-slide-card">
+                  <span class="hero-real-badge">صورة على الطبيعة — بتغليف المصنع</span>
+                  <a href="./assets/hero-real-sealed.webp" data-fancybox="hero-gallery" data-caption="صورة حقيقية للمنتج على الطبيعة بتغليف وبرشام المصنع الأصلي">
+                    <img class="hero-main-img" src="./assets/hero-real-sealed.webp" width="960" height="960" loading="eager" decoding="async"
+                      alt="صورة حقيقية على الطبيعة لمجموعة كارسيل مغلفة بتغليف المصنع" />
+                  </a>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="hero-slide-card">
+                  <span class="hero-real-badge">صورة على الطبيعة — قوام الماسك من الداخل</span>
+                  <a href="./assets/hero-real-open.webp" data-fancybox="hero-gallery" data-caption="صورة حقيقية للمنتج على الطبيعة توضح قوام ماسك الكولاجين الأصلي مع السيروم">
+                    <img class="hero-main-img" src="./assets/hero-real-open.webp" width="960" height="960" loading="lazy" decoding="async"
+                      alt="صورة حقيقية على الطبيعة لقوام ماسك كارسيل من الداخل مع السيروم" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-thumbs" role="tablist" aria-label="اختيار صورة المنتج">
+            <button type="button" class="hero-thumb-btn is-active" data-slide="0" aria-selected="true">
+              <img src="./assets/hero-product-cream.webp" width="80" height="80" decoding="async" alt="المجموعة" />
+              <span class="hero-thumb-label">صورة المجموعة</span>
+            </button>
+            <button type="button" class="hero-thumb-btn" data-slide="1" aria-selected="false">
+              <img src="./assets/hero-real-sealed.webp" width="80" height="80" decoding="async" alt="صورة على الطبيعة مغلف" />
+              <span class="hero-thumb-label">على الطبيعة (مغلف)</span>
+            </button>
+            <button type="button" class="hero-thumb-btn" data-slide="2" aria-selected="false">
+              <img src="./assets/hero-real-open.webp" width="80" height="80" decoding="async" alt="صورة على الطبيعة القوام" />
+              <span class="hero-thumb-label">على الطبيعة (القوام)</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -4276,6 +4418,33 @@
     });
 
     document.addEventListener('DOMContentLoaded', function () {
+      const heroThumbBtns = Array.from(document.querySelectorAll('.hero-thumb-btn'));
+      function syncHeroThumbs(activeIndex) {
+        heroThumbBtns.forEach(function (btn, idx) {
+          const active = idx === activeIndex;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+      }
+      const heroSwiper = new Swiper('.hero-gallery-swiper', {
+        slidesPerView: 1,
+        spaceBetween: 12,
+        loop: false,
+        grabCursor: true,
+        on: {
+          slideChange: function () {
+            syncHeroThumbs(this.activeIndex);
+          }
+        }
+      });
+      heroThumbBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const idx = Number(btn.getAttribute('data-slide') || 0);
+          heroSwiper.slideTo(idx);
+          syncHeroThumbs(idx);
+        });
+      });
+
       new Swiper('.swiper-verify', {
         slidesPerView: 4,
         spaceBetween: 8,
