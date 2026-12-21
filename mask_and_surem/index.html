@@ -39,6 +39,11 @@
       src="https://www.facebook.com/tr?id=25914318858170088&ev=PageView&noscript=1" /></noscript>
   <!-- End Meta Pixel Code -->
 
+  <!-- Google Fonts: Cairo & IBM Plex Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <!-- SweetAlert2 -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <!-- Swiper.js & Fancybox -->
@@ -1276,7 +1281,8 @@
     }
 
     .offer-card.selected::before {
-      content: '✓';
+      content: '';
+      display: none;
       position: absolute;
       top: 8px;
       right: 8px;
@@ -1444,7 +1450,7 @@
 
     .product-card.selected::after,
     .offer-card.selected::after {
-      content: '✓ محدد';
+      content: 'محدد';
       position: absolute;
       top: 10px;
       left: 10px;
@@ -2778,63 +2784,478 @@
     .review-card { margin: 0; height: 100%; background: #fff; border: 1px solid #F2D9A6; border-top: 4px solid #F2C14E; border-radius: 16px; padding: 18px 18px 16px; box-shadow: 0 4px 16px rgba(59, 36, 22, 0.06); text-align: right; display: flex; flex-direction: column; }
     .review-quote { font-size: 44px; line-height: 0.6; color: #F2C14E; font-family: Georgia, serif; margin-bottom: 6px; }
     .review-card blockquote { margin: 0; font-size: 15.5px; line-height: 1.9; color: #3B2416; flex: 1; }
-    .review-card figcaption { margin-top: 12px; font-weight: 800; color: #C2410C; font-size: 15px; }
-    .swiper-testimonials { padding-bottom: 36px; }
-    .swiper-testimonials .swiper-pagination-bullet-active { background: #EA580C; }
-    /* شارات الثقة والأصالة في الهيرو + صندوق الطمأنينة قبل التأكيد */
-    .hero-trust-line { gap: 8px; margin-top: 4px; }
-    .hero-trust-pill {
+    /* ===== هوية بصرية احترافية هادئة (بدون ازدحام الشارات أو مظهر القوالب الجاهزة) ===== */
+    :root {
+      --bg: #FAF8F5;
+      --primary: #8B1818;
+      --primary-dark: #6E1212;
+      --accent: #8B1818;
+      --gold-muted: #C59B27;
+      --border-subtle: #E6DFD5;
+      --text-main: #231710;
+      --text-muted: #66584E;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow-soft: 0 4px 20px rgba(35, 23, 16, 0.05);
+    }
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, -apple-system, sans-serif;
+      background: #FAF8F5;
+      color: #231710;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .btn, .offer-title, .offer-cta, .faq-q {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+    }
+    .promo-bar {
+      background: #8B1818;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+      min-height: 38px;
+      box-shadow: none;
+      border: 0;
+    }
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #EAE3D9;
+      box-shadow: 0 1px 6px rgba(35, 23, 16, 0.04);
+      padding: 0;
+    }
+    .nav { padding: 12px 0; gap: 16px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #4A3B32;
+    }
+    .nav-links a { transition: color 0.2s ease; }
+    .nav-links a:hover { color: #8B1818; }
+    .btn {
+      border-radius: 8px;
+      font-weight: 700;
+      letter-spacing: 0;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary {
+      background: #8B1818 !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 2px 10px rgba(139, 24, 24, 0.18) !important;
+      border: 1px solid #8B1818 !important;
+    }
+    .btn-primary:hover {
+      background: #6E1212 !important;
+      border-color: #6E1212 !important;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(139, 24, 24, 0.24) !important;
+    }
+    .btn-outline {
+      background: #FFFFFF !important;
+      border: 1px solid #D5CBBF !important;
+      color: #231710 !important;
+      box-shadow: none !important;
+    }
+    .btn-outline:hover {
+      border-color: #8B1818 !important;
+      color: #8B1818 !important;
+      background: #FFFDFB !important;
+    }
+
+    /* الهيرو الاحترافي النظيف */
+    .hero {
+      background: #FFFFFF;
+      border-bottom: 1px solid #ECE6DC;
+      padding: 36px 0 44px;
+    }
+    .hero-grid {
+      gap: 36px;
+      align-items: center;
+    }
+    .hero-overline {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      background: #ECFDF5;
-      border: 1.5px solid #86EFAC;
-      color: #166534;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-      line-height: 1.3;
-    }
-    .hero-faq-link {
-      display: inline-block;
-      margin-top: 10px;
+      gap: 8px;
       font-size: 13px;
       font-weight: 700;
-      color: #7C4A03;
-      text-decoration: underline;
-      cursor: pointer;
-      background: none;
-      border: none;
+      color: #8B1818;
+      margin-bottom: 12px;
+      letter-spacing: 0.2px;
+    }
+    .hero-overline::before {
+      content: '';
+      display: inline-block;
+      width: 22px;
+      height: 2px;
+      background: #C59B27;
+    }
+    .hero-title {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #1F140E;
+      margin-bottom: 14px;
+    }
+    .hero-sub {
+      font-size: 15.5px;
+      color: #57483F;
+      line-height: 1.8;
+      font-weight: 400;
+      margin-bottom: 18px;
+    }
+    .hero-offer-strip {
+      background: #FAF7F2;
+      border: 1px solid #E6DDD0;
+      border-right: 3px solid #8B1818;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .hero-offer-strip strong {
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: #231710;
+    }
+    .hero-offer-strip span {
+      font-size: 13px;
+      font-weight: 700;
+      color: #8B1818;
+      background: #F5ECEA;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .hero-features-clean {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+      margin-bottom: 24px;
+      list-style: none;
       padding: 0;
-      font-family: inherit;
     }
-    .order-warning {
-      background: linear-gradient(135deg, #F0FDF4 0%, #FFFDF8 100%);
-      border: 2px solid #86EFAC;
+    .hero-features-clean li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #362920;
     }
-    .order-warning::before { background: #16A34A; animation: none; }
-    .order-warning-header {
-      background: #ECFDF5;
-      border-color: #86EFAC;
+    .hero-features-clean svg,
+    .ba-check-svg {
+      width: 17px;
+      height: 17px;
+      stroke: #8B1818;
+      flex-shrink: 0;
     }
-    .order-warning-icon { animation: none; filter: none; font-size: 30px; }
-    .order-warning-body { border-color: #86EFAC; background: #FFFFFF; }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .hero-cta-row .btn {
+      padding: 13px 26px;
+      font-size: 15px;
+    }
+    .hero-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 18px;
+      padding-top: 16px;
+      border-top: 1px solid #ECE6DC;
+      font-size: 13px;
+      font-weight: 600;
+      color: #5C4D43;
+    }
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-meta-item svg {
+      width: 15px;
+      height: 15px;
+      stroke: #8B1818;
+      flex-shrink: 0;
+    }
+    .hero-img-card {
+      background: #FFFFFF;
+      border: 1px solid #EAE3D9;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 8px 28px rgba(35, 23, 16, 0.06);
+    }
+    .carousel {
+      background: #FAF8F5;
+      border-radius: 10px;
+    }
+    .carousel-btn {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #E5DDD0;
+      color: #231710;
+      font-size: 15px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    .carousel-dot.active { background: #8B1818; }
+
+    /* الأقسام والكروت */
+    .sec { padding: 48px 0; }
+    .sec-title { font-size: 26px; font-weight: 800; color: #1F140E; margin-bottom: 8px; }
+    .sec-sub { font-size: 14.5px; color: #66584E; margin-bottom: 28px; }
+    .ba-benefit { align-items: center; gap: 10px; font-size: 15px; color: #2D2018; }
+    .verify-card {
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid #EAE3D9;
+      box-shadow: 0 2px 12px rgba(35, 23, 16, 0.04);
+    }
+    .verify-card:hover { border-color: #C59B27; transform: translateY(-2px); }
+    .verify-img-wrapper { border-radius: 10px; margin-bottom: 14px; }
+    .verify-card h3 { font-size: 17px; color: #1F140E; margin-bottom: 6px; }
+
+    /* قسم العروض والفورم */
+    .order-section {
+      background: #FAF8F5;
+      border-top: 1px solid #ECE6DC;
+      padding: 48px 0;
+    }
+    .offer-card {
+      background: #FFFFFF;
+      border: 1px solid #E5DDD0;
+      border-radius: 12px;
+      padding: 20px 18px;
+      box-shadow: 0 2px 10px rgba(35, 23, 16, 0.03);
+      gap: 10px;
+    }
+    .offer-card.featured {
+      background: #FFFFFF;
+      border: 2px solid #8B1818;
+      transform: none;
+      box-shadow: 0 8px 24px rgba(139, 24, 24, 0.08);
+    }
+    .offer-card.side { opacity: 1; }
+    .offer-badge {
+      background: #F4EFE8;
+      color: #4A3B32;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .offer-card.featured .offer-badge {
+      background: #8B1818;
+      color: #FFFFFF;
+    }
+    .offer-card.selected {
+      border: 2px solid #8B1818 !important;
+      background: #FFFDFB !important;
+      transform: none;
+      box-shadow: 0 6px 20px rgba(139, 24, 24, 0.1) !important;
+    }
+    .offer-card.selected::before { display: none !important; }
+    .offer-card.selected::after {
+      content: 'محدد';
+      top: 10px;
+      left: 10px;
+      background: #8B1818 !important;
+      color: #FFFFFF;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .offer-price-new { font-size: 26px !important; color: #1F140E; font-family: 'Cairo', sans-serif; }
+    .offer-save { color: #8B1818; background: #F8EFEF; padding: 3px 10px; border-radius: 6px; font-size: 12px; }
+    .offer-list { color: #4A3B32; font-weight: 500; font-size: 13px; }
+    .offer-cta {
+      border-radius: 8px;
+      background: #231710;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 16px;
+    }
+    .offer-card.featured .offer-cta,
+    .offer-card.selected .offer-cta {
+      background: #8B1818;
+    }
+    #orderForm {
+      background: #FFFFFF;
+      border: 1px solid #E5DDD0;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(35, 23, 16, 0.04);
+      gap: 12px;
+    }
+    #selectedOfferDisplay {
+      background: #FAF8F5 !important;
+      border: 1px solid #DCD3C6 !important;
+      border-right: 3px solid #8B1818 !important;
+      box-shadow: none !important;
+      border-radius: 8px !important;
+      padding: 14px 16px !important;
+      margin-bottom: 12px !important;
+    }
+    #shippingInfo {
+      background: #EFECE6 !important;
+      color: #231710 !important;
+      border-radius: 5px !important;
+    }
+    .offer-breakdown .ob-total { border-top: 1px solid #E5DDD0; }
+    .free-ship-note { color: #5C4D43; font-weight: 600; font-size: 12.5px; }
+    input, select, textarea {
+      border: 1px solid #D8CFC3;
+      border-radius: 8px;
+      padding: 11px 13px;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #8B1818;
+      box-shadow: 0 0 0 3px rgba(139, 24, 24, 0.08);
+    }
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 190px;
+    }
+    .qty-btn {
+      background: #FAF8F5;
+      color: #231710;
+      border: 1px solid #D8CFC3;
+      border-radius: 8px;
+      width: 42px;
+      height: 42px;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .qty-btn:hover { border-color: #8B1818; background: #FFFFFF; }
+    #quantity {
+      text-align: center;
+      font-weight: 700;
+      font-size: 18px;
+      flex: 1;
+      border: 1px solid #D8CFC3;
+      border-radius: 8px;
+      height: 42px;
+      padding: 6px;
+      background: #FFFFFF;
+      color: #231710;
+    }
+    .reassurance-strip {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FAF8F5;
+      border: 1px solid #E5DDD0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 8px 0 4px;
+      font-size: 13px;
+      color: #4A3B32;
+      line-height: 1.65;
+    }
+    .reassurance-strip svg {
+      width: 18px;
+      height: 18px;
+      stroke: #8B1818;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .bulk-note {
+      background: #FFFFFF;
+      border: 1px solid #E5DDD0;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      color: #4A3B32;
+    }
+    .bulk-note a { color: #8B1818; font-weight: 700; }
+
+    /* المراجعات والأسئلة الشائعة وتتبع الطلب */
+    .review-card {
+      border: 1px solid #EAE3D9;
+      border-top: 3px solid #C59B27;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(35, 23, 16, 0.04);
+    }
+    .review-card figcaption { color: #8B1818; font-weight: 700; }
+    .swiper-testimonials .swiper-pagination-bullet-active,
+    .swiper-verify .swiper-pagination-bullet-active { background: #8B1818; }
+    .faq-item {
+      border: 1px solid #E5DDD0;
+      border-radius: 10px;
+      box-shadow: none;
+    }
+    .faq-item:hover { border-color: #C59B27; box-shadow: none; }
+    .faq-q { font-weight: 700; font-size: 15px; padding: 15px 18px; color: #1F140E; }
+    .faq-q:hover { background: #FAF8F5; }
+    .faq-q::after {
+      content: '+';
+      font-size: 20px;
+      font-weight: 500;
+      color: #8B1818;
+      line-height: 1;
+    }
+    .faq-item.active .faq-q::after {
+      content: '−';
+      transform: none;
+    }
+    .faq-a-content { font-size: 14px; line-height: 1.8; color: #4A3B32; padding: 0 18px 16px; }
+    .sticky-cta {
+      background: #FFFFFF;
+      border-top: 1px solid #E5DDD0;
+      box-shadow: 0 -4px 16px rgba(35, 23, 16, 0.08);
+    }
+    .sticky-cta p { color: #231710; font-size: 13px; font-weight: 700; }
+    .sticky-cta .btn { background: #8B1818 !important; color: #FFFFFF !important; border-radius: 8px; }
+    footer { background: #1F140E; color: #D6CEC4; font-size: 13px; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero { padding: 18px 0 28px; }
+      .hero-title { font-size: 23px; line-height: 1.38; }
+      .hero-features-clean { grid-template-columns: 1fr; gap: 8px; }
+      .hero-cta-row { flex-direction: column; }
+      .hero-cta-row .btn { width: 100%; }
+      .hero-meta-bar { gap: 8px 14px; font-size: 12px; }
+      #orderForm { padding: 18px 14px 80px; }
+      .sec { padding: 34px 0; }
+    }
   </style>
 </head>
 
 <body>
-  <div class="promo-bar">عرض 2 بوكس بسعر بوكس واحد – شحن مجاني على 2 و3 بوكس لفترة محدودة</div>
+  <div class="promo-bar">عرض خاص لفترة محدودة: 2 بوكس بسعر بوكس واحد — شحن مجاني على عرض 2 و3 بوكس</div>
   <!-- HEADER -->
   <header>
     <div class="container">
       <nav class="nav">
         <div class="logo">
           <img src="./assets/karseell-logo.png" alt="Karseell Egypt" fetchpriority="high" decoding="async"
-            style="height: 45px; width: auto;">
+            style="height: 42px; width: auto;">
         </div>
-        <button class="btn btn-primary" onclick="scrollToOrder()" style="font-size: 1.1rem; padding: 12px 28px;">
-          اطلب الآن
+        <div class="nav-links">
+          <a href="#results">نتائج الاستخدام</a>
+          <a href="#verify">علامات الأصالة</a>
+          <a href="#order">العروض والأسعار</a>
+          <a href="#faq">الأسئلة الشائعة</a>
+          <a href="#track-order">تتبع الطلب</a>
+        </div>
+        <button class="btn btn-primary" onclick="scrollToOrder()" style="font-size: 14px; padding: 10px 22px;">
+          اطلبي الآن
         </button>
       </nav>
     </div>
@@ -2845,55 +3266,73 @@
     <div class="container">
       <div class="hero-grid">
         <div>
-          <div class="hero-kicker">
-            الحل الأكيد لكل مشاكل شعرِك
+          <div class="hero-overline">
+            مجموعة Karseell الأصلية — ماسك الكولاجين + سيروم الأرجان
           </div>
           <h1 class="hero-title">
-            <span class="hero-label">عرض 2 بوكس بسعر بوكس واحد</span><br>
-            شعرك محتاج إنقاذ وتنعيم فوري؟
-            <span class="hero-highlight">كارسيل كولاجين</span> هيرجعه ناعم ولامع من أول أسبوع.
+            ترميم عميق للشعر التالف والهايش، ونعومة ملموسة من أول أسبوع
           </h1>
           <p class="hero-sub">
-            ماسك + سيروم كولاجين بزيوت طبيعية 100% يصلّح التلف والهيشان من أول استخدام،
-            ويحمي شعرك من الحرارة والتصفيف اليومي.
-          </p>
-          <p class="hero-offer-subtext">
-            احصلي على عرض 2 بوكس بسعر بوكس واحد… <span>وشحن مجاني على 2 و3 بوكس لفترة محدودة</span>
+            تركيبة الكولاجين وزيت الأرجان الطبيعي تعيد ترطيب الشعر الجاف والمجهد من الصبغات والحرارة، وتمنحه انسيابية ولمعاناً طبيعياً دون إثقال أو ملمس دهني.
           </p>
 
-          <div class="hero-benefits">
-            <span><i>✔</i> <strong>يصلح التلف</strong> من الجذور للأطراف</span>
-            <span><i>✔</i> <strong>ينفع لكل أنواع الشعر</strong> حتى المصبوغ</span>
-            <span><i>✔</i> <strong>نعومة ولمعان فوري</strong> من أول مرة</span>
-            <span><i>✔</i> <strong>طبيعي وآمن 100%</strong> بدون كيماويات</span>
+          <div class="hero-offer-strip">
+            <strong>عرض 2 بوكس بسعر بوكس واحد — 1,200 ج.م</strong>
+            <span>شامل الشحن المجاني</span>
           </div>
+
+          <ul class="hero-features-clean">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>يعالج التقصف والجفاف من الجذور للأطراف</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>مناسب للشعر المصبوغ والمعالج بالبروتين</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>انسيابية ولمعان واضح من أول استخدام</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>حماية فعّالة من حرارة التصفيف اليومية</span>
+            </li>
+          </ul>
 
           <div class="hero-cta-row">
-            <button class="btn btn-primary" onclick="selectHeroOffer(2)" type="button"
-              style="background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%); box-shadow: 0 6px 16px rgba(234, 88, 12, 0.22); border: none;">
-              احصلي على عرض 2 بوكس بسعر بوكس واحد الآن
+            <button class="btn btn-primary" onclick="selectHeroOffer(2)" type="button">
+              اطلبي عرض الـ 2 بوكس الآن
             </button>
-            <button class="btn btn-outline" onclick="scrollToVerify()" type="button"
-              style="background: linear-gradient(135deg, #FFFDF8 0%, #FFF1D6 100%); border: 2px solid #E0A526; color: #3B2416; font-weight: 700; box-shadow: 0 4px 15px rgba(224, 165, 38, 0.3);">
-              🔍 علامات المنتج الأصلي (تأكدي بنفسك)
+            <button class="btn btn-outline" onclick="scrollToVerify()" type="button">
+              التحقق من علامات الأصالة
             </button>
-          </div>
-          <div class="hero-trust-line">
-            <span class="hero-trust-pill">🛡️ أصلي 100% بالباركود والعلامة المائية</span>
-            <span class="hero-trust-pill">👀 معاينة الطلب قدام المندوب قبل الدفع</span>
-            <span class="hero-trust-pill">🚚 الدفع عند الاستلام + شحن مجاني لـ 2 و3 بوكس</span>
-          </div>
-          <div>
-            <button type="button" class="hero-faq-link" onclick="scrollToFaq()">عندك أسئلة عن الاستخدام أو التوصيل؟ اقري الأسئلة الشائعة</button>
           </div>
 
+          <div class="hero-meta-bar">
+            <span class="hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              منتج أصلي بالباركود والعلامة المائية
+            </span>
+            <span class="hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              معاينة الطلب قبل الدفع
+            </span>
+            <span class="hero-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+              الدفع عند الاستلام
+            </span>
+          </div>
         </div>
 
         <div class="hero-img-card">
-          <div class="hero-img-badge">عرض 2 بوكس بسعر بوكس واحد</div>
           <div class="carousel" id="heroCarousel">
-            <button class="carousel-btn prev" onclick="changeSlide(-1)" aria-label="Previous">❮</button>
-            <button class="carousel-btn next" onclick="changeSlide(1)" aria-label="Next">❯</button>
+            <button class="carousel-btn prev" onclick="changeSlide(-1)" aria-label="الصورة السابقة">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button class="carousel-btn next" onclick="changeSlide(1)" aria-label="الصورة التالية">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
 
             <div class="carousel-inner" id="carouselInner">
               <div class="carousel-item active">
@@ -2918,31 +3357,31 @@
   </section>
 
   <!-- BEFORE / AFTER -->
-  <section class="sec">
+  <section class="sec" id="results">
     <div class="container">
       <div class="before-after">
         <div class="ba-content">
-          <h2 class="sec-title" style="text-align: right; margin-bottom: 16px;">قبل وبعد استخدام كارسيل</h2>
-          <h3>نتائج واضحة من أول استخدام!</h3>
+          <h2 class="sec-title" style="text-align: right; margin-bottom: 12px;">نتائج الاستخدام قبل وبعد</h2>
+          <h3 style="font-size: 21px; font-weight: 700; color: #8B1818; margin-bottom: 12px;">فرق ملموس في ملمس الشعر وانسيابيته من الجلسة الأولى</h3>
           <p>
-            شاهدي التحول الحقيقي للشعر من تالف وهايش لناعم وحيوي بعد استخدام مجموعة كارسيل كولاجين
+            يعمل الماسك الغني بالكولاجين مع سيروم الأرجان على ملء المسام التالفة في الشعرة وتهدئة الهيشان فوراً دون أي مواد كيميائية قاسية.
           </p>
           <div class="ba-benefits">
             <div class="ba-benefit">
-              <i>✔</i>
-              <span><strong>شعر أنعم وأكثر حيوية</strong> – ملمس حريري من أول مرة</span>
+              <svg class="ba-check-svg" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>ترطيب عميق:</strong> ملمس ناعم وسهولة في التمشيط من أول غسلة</span>
             </div>
             <div class="ba-benefit">
-              <i>✔</i>
-              <span><strong>تقليل الهيشان والتقصف</strong> – شعر منضبط وسهل التصفيف</span>
+              <svg class="ba-check-svg" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>تهدئة الهيشان والتقصف:</strong> مظهر شعر صحي ومنضبط طوال اليوم</span>
             </div>
             <div class="ba-benefit">
-              <i>✔</i>
-              <span><strong>لمعان ونعومة طبيعية</strong> – بدون مواد كيميائية ضارة</span>
+              <svg class="ba-check-svg" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>لمعان طبيعي غير دهني:</strong> قوام خفيف يمتصه الشعر بسرعة</span>
             </div>
             <div class="ba-benefit">
-              <i>✔</i>
-              <span><strong>نتائج تدوم طويلاً</strong> – تحسن مستمر مع كل استخدام</span>
+              <svg class="ba-check-svg" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>تحسن تراكمي:</strong> استعادة مرونة الشعرة مع الانتظام الأسبوعي</span>
             </div>
           </div>
         </div>
@@ -3014,10 +3453,9 @@
         <div class="swiper-pagination"></div>
       </div>
 
-      <div style="text-align: center; margin-top: 40px;">
+      <div style="text-align: center; margin-top: 32px;">
         <button class="btn btn-primary" onclick="scrollToOrder()"
-          style="padding: 18px 50px; font-size: 1.3rem; box-shadow: 0 6px 16px rgba(234, 88, 12, 0.22);">اطلبي المنتج
-          الأصلي الآن</button>
+          style="padding: 14px 38px; font-size: 16px;">اطلبي النسخة الأصلية الآن</button>
       </div>
     </div>
   </section>
@@ -3027,76 +3465,69 @@
     <div class="container">
       <div class="order-grid">
         <div class="offers-section">
-          <h2 class="order-title">احصلي على عرض 2 بوكس بسعر بوكس واحد</h2>
-          <p class="order-sub" style="color: #6B5344; margin-bottom: 20px;">
-            البوكس = ماسك + سيروم • عرض 2 بوكس و3 بوكس شاملين الشحن • البوكس الواحد 600 ج.م + 50 ج.م شحن • الدفع عند الاستلام
+          <h2 class="order-title">اختاري العرض المناسب</h2>
+          <p class="order-sub" style="color: #66584E; margin-bottom: 16px; line-height: 1.7;">
+            كل بوكس يحتوي على (ماسك الكولاجين + سيروم الأرجان) • الدفع عند الاستلام مع إمكانية المعاينة قبل السداد
           </p>
-
-          <div style="text-align: center; margin-bottom: 18px;">
-            <div style="font-size: 15px; font-weight: 800; color: #3B2416;">احصل على عرض 2 بوكس بسعر بوكس واحد
-            </div>
-            <div style="font-size: 13px; font-weight: 700; color: #6B5344; margin-top: 4px;">الكمية محدودة</div>
-            <div class="free-ship-note">الشحن مجاني في حالة الاستلام فقط</div>
-          </div>
 
           <div class="offers-row offers-eid">
             <div class="offer-card featured" data-boxes="2" onclick="selectOffer(2, this)">
-              <span class="offer-badge">الأكثر طلبًا</span>
+              <span class="offer-badge">الأكثر طلباً</span>
               <div class="offer-title">عرض 2 بوكس</div>
-              <div class="offer-value">2 بوكس (2 ماسك + 2 سيروم) بسعر خاص</div>
-              <div class="offer-save">توفير يصل إلى 1200 جنيه</div>
+              <div class="offer-value">2 ماسك + 2 سيروم</div>
+              <div class="offer-save">وفّري 1,200 ج.م</div>
               <div class="offer-price">
-                <span class="offer-price-old">2400 جنيه</span>
-                <span class="offer-price-new">1200 جنيه شامل الشحن</span>
+                <span class="offer-price-old">2,400 ج.م</span>
+                <span class="offer-price-new">1,200 ج.م</span>
               </div>
               <ul class="offer-list">
-                <li>✔ الشحن مجاني في حالة الاستلام فقط</li>
-                <li>✔ الدفع عند الاستلام</li>
-                <li>✔ معاينة قبل الدفع</li>
+                <li>شامل الشحن المجاني</li>
+                <li>الدفع عند الاستلام</li>
+                <li>معاينة الطلب قبل الدفع</li>
               </ul>
-              <button class="offer-cta">اطلبي الآن</button>
+              <button type="button" class="offer-cta">اختيار العرض</button>
             </div>
 
             <div class="offer-card side secondary" data-boxes="3" onclick="selectOffer(3, this)">
-              <span class="offer-badge">عرض ممتاز</span>
-              <div class="offer-title">العرض الأقوى – 3 بوكس</div>
-              <div class="offer-value">3 بوكس (3 ماسك + 3 سيروم) بسعر خاص</div>
-              <div class="offer-save">توفير يصل إلى 1900 جنيه</div>
+              <span class="offer-badge">أفضل قيمة</span>
+              <div class="offer-title">عرض 3 بوكس</div>
+              <div class="offer-value">3 ماسك + 3 سيروم</div>
+              <div class="offer-save">وفّري 1,900 ج.م</div>
               <div class="offer-price">
-                <span class="offer-price-old">3600 جنيه</span>
-                <span class="offer-price-new">1700 جنيه شامل الشحن</span>
+                <span class="offer-price-old">3,600 ج.م</span>
+                <span class="offer-price-new">1,700 ج.م</span>
               </div>
               <ul class="offer-list">
-                <li>✔ الشحن مجاني في حالة الاستلام فقط</li>
-                <li>✔ الدفع عند الاستلام</li>
-                <li>✔ معاينة قبل الدفع</li>
+                <li>شامل الشحن المجاني</li>
+                <li>الدفع عند الاستلام</li>
+                <li>معاينة الطلب قبل الدفع</li>
               </ul>
-              <button class="offer-cta">اطلبي الآن</button>
+              <button type="button" class="offer-cta">اختيار العرض</button>
             </div>
 
             <div class="offer-card side entry" data-boxes="1" onclick="selectOffer(1, this)">
-              <span class="offer-badge">العرض الأساسي</span>
+              <span class="offer-badge">عبوة فردية</span>
               <div class="offer-title">عرض 1 بوكس</div>
-              <div class="offer-value">1 بوكس (ماسك + سيروم)</div>
-              <div class="offer-save">توفير لفترة محدودة</div>
+              <div class="offer-value">1 ماسك + 1 سيروم</div>
+              <div class="offer-save">خصم لفترة محدودة</div>
               <div class="offer-price">
-                <span class="offer-price-old">1200 جنيه</span>
-                <span class="offer-price-new">650 جنيه</span>
+                <span class="offer-price-old">1,200 ج.م</span>
+                <span class="offer-price-new">650 ج.م</span>
               </div>
               <ul class="offer-list">
                 <li>600 ج.م + 50 ج.م شحن</li>
-                <li>✔ الدفع عند الاستلام</li>
-                <li>✔ معاينة قبل الدفع</li>
+                <li>الدفع عند الاستلام</li>
+                <li>معاينة الطلب قبل الدفع</li>
               </ul>
-              <button class="offer-cta">اطلبي الآن</button>
+              <button type="button" class="offer-cta">اختيار العرض</button>
             </div>
           </div>
-          <div class="bulk-note">للتجار والكميات الكبيرة عندنا عروض خاصة – <a href="https://wa.me/201515697085?text=مرحباً،%20عايزة%20أستفسر%20عن%20عروض%20التجار%20والكميات%20الكبيرة%20لماسك%20وسيروم%20كارسيل" target="_blank" rel="noopener">كلمينا على واتساب</a></div>
+          <div class="bulk-note">لطلبات الجملة والصالونات والكميات الكبيرة — <a href="https://wa.me/201515697085?text=مرحباً،%20عايزة%20أستفسر%20عن%20عروض%20التجار%20والكميات%20الكبيرة%20لماسك%20وسيروم%20كارسيل" target="_blank" rel="noopener">تواصلي معنا عبر واتساب</a></div>
         </div>
 
         <div>
           <div class="order-form-separator">
-            <span>اطلب الآن</span>
+            <span>بيانات الشحن والاستلام</span>
           </div>
 
           <form id="orderForm">
@@ -3105,46 +3536,32 @@
             <input type="hidden" id="offer_price" name="offer_price">
             <input type="hidden" id="base_price" name="base_price">
 
-            <!-- رسالة تأكيد العرض المختار -->
-            <div id="selectedOfferDisplay"
-              style="display: none; background: linear-gradient(135deg, #FFFDF8 0%, #FFF1D6 100%); border: 2px solid #E0A526; border-radius: 12px; padding: 16px; margin-bottom: 20px; box-shadow: 0 6px 16px rgba(234, 88, 12, 0.22); animation: slideDown 0.4s ease;">
-              <div style="display: flex; align-items: center; gap: 12px;">
-                <span style="font-size: 32px;">✅</span>
-                <div style="flex: 1;">
-                  <div
-                    style="font-size: 13px; color: #3B2416; font-weight: 700; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;">
-                    تم اختيار العرض:</div>
-                  <div id="offerNameDisplay"
-                    style="font-size: 17px; font-weight: 900; color: #3B2416; margin-bottom: 2px;"></div>
-                  <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                    <div id="offerPriceDisplay" style="font-size: 22px; font-weight: 900; color: #3B2416;"></div>
-                    <div id="shippingInfo"
-                      style="font-size: 12px; color: #3B2416; background: #FFF1D6; padding: 4px 10px; border-radius: 6px; font-weight: 600;">
-                      + 50 ج.م شحن</div>
-                  </div>
-                  <div id="offerBreakdown" class="offer-breakdown"></div>
+            <!-- ملخص العرض المختار -->
+            <div id="selectedOfferDisplay" style="display: none;">
+              <div>
+                <div style="font-size: 12px; color: #78685D; font-weight: 700; margin-bottom: 4px;">
+                  ملخص العرض المحدد
                 </div>
+                <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                  <div id="offerNameDisplay" style="font-size: 16px; font-weight: 800; color: #1F140E;"></div>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <div id="offerPriceDisplay" style="font-size: 20px; font-weight: 800; color: #8B1818;"></div>
+                    <div id="shippingInfo" style="font-size: 12px; padding: 3px 9px; font-weight: 600;">+ 50 ج.م شحن</div>
+                  </div>
+                </div>
+                <div id="offerBreakdown" class="offer-breakdown"></div>
               </div>
             </div>
 
             <div>
               <label for="quantity">عدد البوكسات (البوكس = ماسك + سيروم)</label>
-              <div style="display: flex; align-items: center; gap: 8px; max-width: 200px; margin: 0 auto;">
-                <button type="button" onclick="decreaseQuantity()"
-                  style="background: #fff; color: #3B2416; border: 2px solid #E0A526; border-radius: 8px; width: 45px; height: 45px; font-size: 24px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(224, 165, 38, 0.3);"
-                  onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-                  −
-                </button>
-                <input type="number" id="quantity" name="quantity" min="1" value="1" required readonly
-                  style="text-align: center; font-weight: 800; font-size: 20px; flex: 1; border: 3px solid #F2C14E; border-radius: 8px; padding: 10px; background: white; color: #3B2416;" />
-                <button type="button" onclick="increaseQuantity()"
-                  style="background: #fff; color: #3B2416; border: 2px solid #E0A526; border-radius: 8px; width: 45px; height: 45px; font-size: 24px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(234, 88, 12, 0.3);"
-                  onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
-                  +
-                </button>
+              <div class="qty-stepper">
+                <button type="button" class="qty-btn" onclick="decreaseQuantity()" aria-label="تقليل الكمية">−</button>
+                <input type="number" id="quantity" name="quantity" min="1" value="2" required readonly />
+                <button type="button" class="qty-btn" onclick="increaseQuantity()" aria-label="زيادة الكمية">+</button>
               </div>
-              <div style="font-size: 12px; color: #6B5344; margin-top: 6px; text-align: center;">1 بوكس = 650 ج.م (600 + 50 شحن) • 2 بوكس = 1200 ج.م • 3 بوكس = 1700 ج.م • أكتر من 3: كل 3 بوكس بـ 1700 + كل بوكس زيادة بـ 600 (شحن مجاني)</div>
-              <div id="bulkInquiry" class="bulk-note" style="display: none;">أكتر من 3 بوكس؟ للتجار والكميات الكبيرة عندنا عروض خاصة – <a href="https://wa.me/201515697085?text=مرحباً،%20عايزة%20أستفسر%20عن%20عروض%20التجار%20والكميات%20الكبيرة%20لماسك%20وسيروم%20كارسيل" target="_blank" rel="noopener">استفسري على واتساب</a></div>
+              <div style="font-size: 12px; color: #78685D; margin-top: 6px;">1 بوكس = 650 ج.م شاملة الشحن • 2 بوكس = 1,200 ج.م • 3 بوكس = 1,700 ج.م (شحن مجاني في حالة الاستلام)</div>
+              <div id="bulkInquiry" class="bulk-note" style="display: none;">لطلب أكثر من 3 بوكسات أو أسعار الصالونات — <a href="https://wa.me/201515697085?text=مرحباً،%20عايزة%20أستفسر%20عن%20عروض%20التجار%20والكميات%20الكبيرة%20لماسك%20وسيروم%20كارسيل" target="_blank" rel="noopener">تواصلي معنا عبر واتساب</a></div>
             </div>
 
             <div>
@@ -3217,25 +3634,15 @@
                 placeholder="مواعيد الاستلام المفضلة، تعليمات خاصة، وغير ذلك..."></textarea>
             </div>
 
-            <div class="order-warning">
-              <div class="order-warning-header">
-                <div class="order-warning-icon">🛡️</div>
-                <div class="order-warning-content">
-                  <h4>ضمان الأصالة والمعاينة قبل الدفع</h4>
-                </div>
-              </div>
-              <div class="order-warning-body">
-                <p>
-                  <strong>حقك مضمون 100%:</strong> تقدري تعايني الأوردر وتتأكدي من عدد البوكسات، الشعار المحفور، والباركود الأصلي قدام المندوب قبل ما تدفعي أي جنيه.
-                </p>
-                <p style="margin-top: 8px;">
-                  دوسي <strong>"تأكيد طلبي الآن"</strong> وهنجهز طلبك فوراً ونتابع معاكي لحد باب البيت.
-                </p>
+            <div class="reassurance-strip">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <div>
+                <strong>معاينة الطلب قبل الدفع:</strong> يمكنك فحص العبوات والتأكد من الشعار المحفور والباركود الأصلي أمام المندوب قبل السداد.
               </div>
             </div>
 
-            <button type="submit" class="btn btn-primary">
-              تأكيد طلبي الآن
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px 24px; font-size: 16px;">
+              تأكيد الطلب
             </button>
 
             <div class="order-note">
@@ -3302,76 +3709,63 @@
       <div class="faq">
         <div class="faq-item">
           <div class="faq-q">
-            <span>خايفة أستلم المنتج ويطلع مش أصلي؟</span>
+            <span>كيف أتأكد أن المنتج المستلم أصلي 100%؟</span>
           </div>
           <div class="faq-a">
             <div class="faq-a-content">
-              نتفهم قلقك تماماً! 💚 لكن خليني أطمنك.. المنتج عليه علامة مائية أصلية من الشركة المصنعة، وده بيأكد إنه
-              100% أصلي. كمان عندنا خدمة <strong>المعاينة قبل الاستلام</strong> - يعني تقدري تتأكدي من المنتج وتشوفي
-              العلامة الأصلية قبل ما تدفعي أي فلوس! لو لقيتي أي شك إنه مش أصلي، ارفضي الاستلام وقتها وهتدفعي مصاريف الشحن بس
-              للمندوب. احنا واثقين في جودة منتجاتنا 🌟
+              تأتي العبوة الأصلية بشعار Karseell محفوراً على الغطاء العلوي، وعلامة مائية أصلية، وباركود مطبوع بدقة مع تاريخ الإنتاج والانتهاء أسفل العبوة. والأهم أن خدمة <strong>المعاينة قبل الاستلام</strong> متاحة على جميع الطلبات، بحيث تفحصين العبوة بنفسك أمام المندوب قبل دفع أي مبلغ، وفي حال عدم رغبتك في الاستلام وقتها تُسدَّد مصاريف الشحن فقط للمندوب.
               <br><br>
-              <strong>شوفي الباركود الأصلي على المنتج:</strong><br>
+              <strong>صورة الباركود الأصلي على العبوة:</strong><br>
               <a href="./assets/verify-barcode.webp" data-fancybox="faq-verify" style="display: inline-block; margin-top: 10px;">
                 <img src="./assets/verify-barcode.webp" alt="الباركود الأصلي لمنتج كارسيل" loading="lazy" decoding="async"
-                  style="max-width: 250px; height: auto; border: 2px solid #F2C14E; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                  style="max-width: 240px; height: auto; border: 1px solid #E5DDD0; border-radius: 8px;">
               </a>
             </div>
           </div>
         </div>
         <div class="faq-item">
           <div class="faq-q">
-            <span>ينفع أرجّع المنتج أو أبدّله بعد ما أستلمه؟</span>
+            <span>هل يتاح استرجاع المنتج أو استبداله بعد الاستلام؟</span>
           </div>
           <div class="faq-a">
             <div class="faq-a-content">
-              عشان دي منتجات عناية شخصية بتلمس شعرك مباشرة، وحفاظاً على صحتك وصحة كل عميلة، <strong>غير متاح الاسترجاع
-              بعد الاستلام نهائياً في أي حال من الأحوال (حتى لو المنتج لسه مقفول)</strong>. ونتمنى تقدّري ده، لأنه
-              مينفعش نهائياً نبعت لحضرتك طلب حد تاني استرجعه.
+              نظراً لأن المجموعة من منتجات العناية الشخصية المباشرة بالشعر، وحفاظاً على سلامة كل عميلة، <strong>فإن الاسترجاع غير متاح نهائياً بعد الاستلام في أي حال من الأحوال (حتى لو كانت العبوة مغلقة)</strong>، لأننا لا نرسل لحضرتك تحت أي ظرف طلباً سبق أن استرجعه شخص آخر.
               <br><br>
-              <strong>ولو البوكس وصلك ناقص</strong>، كلمينا على واتساب <strong>وهنستبدلهولك</strong>.
+              <strong>في حالة واحدة فقط:</strong> إذا وصلك الطلب ناقصاً، تواصلي معنا عبر واتساب وسيتم استبداله لكِ فوراً.
               <br><br>
-              وقبل ما تدفعي، من حقك <strong>تعايني الأوردر قدام المندوب</strong> وتتأكدي من عدد البوكسات والعلامة
-              الأصلية. لو في أي حاجة مش مظبوطة، ترفضي الاستلام وقتها وتدفعي مصاريف الشحن بس للمندوب.
+              ولذلك نتيح لكِ <strong>معاينة الأوردر بالكامل أمام المندوب قبل الدفع</strong> للتأكد من عدد البوكسات وجميع علامات الأصالة؛ وفي حال وجود أي ملاحظة يمكنك رفض الاستلام وقتها ودفع مصاريف الشحن فقط للمندوب.
             </div>
           </div>
         </div>
         <div class="faq-item">
           <div class="faq-q">
-            <span>خايفة أستخدمه وميجيبش نتيجة؟</span>
+            <span>متى يظهر تأثير المجموعة على الشعر؟</span>
           </div>
           <div class="faq-a">
             <div class="faq-a-content">
-              احنا فاهمينك جداً ومقدّرين قلقك! 💖 بس تعالي نطمنك بالحقائق.. المنتج ده مش بس كلام فاضي، ده عنده فوايد
-              مثبتة علمياً: <strong>يصلح التقصف</strong> من أول استخدام، <strong>يرطب بعمق</strong> لمدة 48 ساعة،
-              <strong>يعيد بناء البروتين</strong> في الشعر التالف، و<strong>يحمي من الحرارة والكيماويات</strong>. وأهم
-              حاجة؟ شوفي <strong>مراجعات العميلات</strong> فوق كلهم مبسوطين جداً بالنتيجة! لو بعد استخدام صحيح لمدة
-              أسبوعين مشفتيش أي تحسن (وده نادر جداً!)، كلمينا وهنساعدك نعرف السبب. النتيجة مضمونة بإذن الله 🌟
+              يظهر الفرق في نعومة الشعر وسهولة تصفيفه وهدوء الهيشان من أول استخدام بفضل تركيز الكولاجين وزيت الأرجان. ومع الانتظام في الاستخدام لمرتين أسبوعياً يتحسن ملمس الأطراف المتقصفة والشعر المجهد من الصبغة أو الحرارة تدريجياً وبشكل مستقر.
             </div>
           </div>
         </div>
         <div class="faq-item">
           <div class="faq-q">
-            <span>إزاي أستخدمه صح؟</span>
+            <span>ما الطريقة الصحيحة لاستخدام الماسك والسيروم معاً؟</span>
           </div>
           <div class="faq-a">
             <div class="faq-a-content">
-              <strong>الطريقة المثالية (خلط المنتجين):</strong><br>
-              بعد غسل الشعر بالشامبو، حطّي كمية مناسبة من الماسك في كف إيدك، ثم ضيفي <strong>3 نقط من السيرم</strong>
-              عليه واخلطيهم كويس. وزّعي الخليط من منتصف الشعر للأطراف، سيبيه 10-15 دقيقة، ثم اشطفيه بالمياه
-              الفاترة.<br><br>
-              <strong>التكرار:</strong> استخدمي المجموعة 2-3 مرات أسبوعياً للحصول على أفضل نتيجة! 💫<br><br>
-              <strong>نصيحة ذهبية:</strong> خلط السيرم مع الماسك بيعطي نتيجة أفضل وأسرع من استخدامهم منفصلين! ✨
+              بعد غسل الشعر بالشامبو وتجفيفه خفيفاً بالمنشفة، ضعي كمية مناسبة من الماسك في راحة اليد وأضيفي إليها 3 قطرات من السيروم واخلطيهما معاً، ثم وزّعي المزيج من منتصف الشعر حتى الأطراف واتركيه من 10 إلى 15 دقيقة قبل شطفه بالماء الفاتر.
+              <br><br>
+              تُكرر الجلسة من مرتين إلى 3 مرات أسبوعياً، ويمكن استخدام قطرة أو قطرتين من السيروم وحده على الشعر الرطب أو الجاف قبل التصفيف للحماية من الحرارة.
             </div>
           </div>
         </div>
         <div class="faq-item">
           <div class="faq-q">
-            <span>هيوصل في كام يوم؟</span>
+            <span>ما مدة التوصيل وتكلفة الشحن؟</span>
           </div>
           <div class="faq-a">
             <div class="faq-a-content">
-              من 2 لـ 4 أيام عمل في كل المحافظات. عرض 2 بوكس و3 بوكس شامل الشحن، وعرض البوكس الواحد 600 ج.م + 50 ج.م شحن 🚚 والدفع عند الاستلام! 💰
+              يصل الطلب خلال 2 إلى 4 أيام عمل لجميع المحافظات، والدفع عند الاستلام. عرض الـ 2 بوكس وعرض الـ 3 بوكس شاملان الشحن المجاني (في حالة الاستلام)، وعرض البوكس الواحد 600 ج.م + 50 ج.م مصاريف شحن.
             </div>
           </div>
         </div>
@@ -3380,83 +3774,71 @@
   </section>
 
   <!-- TRACK ORDER SECTION -->
-  <section class="sec" style="background: linear-gradient(135deg, #FFFDF8 0%, #FFF1D6 100%);">
+  <section class="sec" id="track-order" style="background: #FFFFFF; border-top: 1px solid #ECE6DC;">
     <div class="container">
-      <h2 class="sec-title" style="color: #3B2416;">تتبع طلبك</h2>
-      <p class="sec-sub" style="color: #3B2416;">
-        ادخل رقم الهاتف للاطلاع على بيانات طلبك
+      <h2 class="sec-title">تتبع حالة الطلب</h2>
+      <p class="sec-sub">
+        أدخلي رقم الهاتف المسجل في الطلب للاستعلام عن حالته
       </p>
 
-      <div style="max-width: 600px; margin: 0 auto;">
+      <div style="max-width: 580px; margin: 0 auto;">
         <div class="form-wrapper"
-          style="background: white; border-radius: 16px; box-shadow: 0 4px 16px rgba(59, 36, 22, 0.08);">
-          <div class="track-order-form" style="padding: 30px;">
+          style="background: #FAF8F5; border: 1px solid #E5DDD0; border-radius: 12px;">
+          <div class="track-order-form" style="padding: 26px;">
             <!-- Search Box -->
             <div class="track-search-container" style="display: flex; gap: 12px; align-items: stretch;">
               <div style="flex: 1;">
                 <label for="trackPhone"
-                  style="display: block; margin-bottom: 8px; font-weight: 700; color: #3B2416; font-size: 15px;">
+                  style="display: block; margin-bottom: 8px; font-weight: 700; color: #231710; font-size: 14px;">
                   رقم الهاتف
                 </label>
-                <input type="tel" id="trackPhone" placeholder="01234567890"
-                  style="width: 100%; padding: 16px; border: 2px solid #F2C14E; border-radius: 10px; font-size: 17px; text-align: center; font-weight: 700; transition: all 0.3s; box-shadow: 0 2px 8px rgba(224, 165, 38, 0.2);"
-                  maxlength="11"
-                  onfocus="this.style.borderColor='#E0A526'; this.style.boxShadow='0 4px 12px rgba(224, 165, 38, 0.3)';"
-                  onblur="this.style.borderColor='#F2C14E'; this.style.boxShadow='0 2px 8px rgba(224, 165, 38, 0.2)';" />
+                <input type="tel" id="trackPhone" placeholder="01xxxxxxxxx"
+                  style="width: 100%; padding: 13px 16px; border: 1px solid #D8CFC3; border-radius: 8px; font-size: 16px; text-align: center; font-weight: 600; background: #FFFFFF;"
+                  maxlength="11" />
               </div>
 
               <div style="display: flex; align-items: flex-end;">
-                <button type="button" onclick="trackOrder()" class="track-search-btn"
-                  style="padding: 16px 24px; background: #3B2416; color: white; border: none; border-radius: 10px; font-weight: 800; font-size: 16px; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 15px rgba(224, 165, 38, 0.4); white-space: nowrap; height: 58px;"
-                  onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(224, 165, 38, 0.5)';"
-                  onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(224, 165, 38, 0.4)';">
-                  بحث
+                <button type="button" onclick="trackOrder()" class="track-search-btn btn btn-primary"
+                  style="padding: 13px 26px; font-size: 15px; height: 50px; border-radius: 8px;">
+                  استعلام
                 </button>
               </div>
             </div>
 
             <!-- Order Results -->
-            <div id="trackResults" style="display: none; margin-top: 30px;">
+            <div id="trackResults" style="display: none; margin-top: 22px;">
               <div
-                style="background: linear-gradient(135deg, #FFFDF8 0%, #FFF1D6 100%); border: 2px solid #E0A526; border-radius: 12px; padding: 20px; margin-bottom: 20px;">
-                <h3 style="margin: 0 0 15px 0; color: #3B2416; font-size: 18px; font-weight: 800; text-align: center;">
-                  ✅ تم العثور على طلبك
+                style="background: #FFFFFF; border: 1px solid #E5DDD0; border-radius: 10px; padding: 18px;">
+                <h3 style="margin: 0 0 14px 0; color: #1F140E; font-size: 16px; font-weight: 800; padding-bottom: 10px; border-bottom: 1px solid #EFEAE2;">
+                  بيانات الطلب المسجل
                 </h3>
-                <div id="orderDetails"
-                  style="background: white; padding: 16px; border-radius: 8px; margin-bottom: 15px;">
+                <div id="orderDetails" style="margin-bottom: 14px;">
                   <!-- Order details will be inserted here -->
                 </div>
 
                 <div class="track-actions-grid"
-                  style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px;">
-                  <button onclick="requestEditOrder()" class="track-action-btn"
-                    style="padding: 16px 12px; background: #fff; color: #3B2416; border: 2px solid #E0A526; border-radius: 10px; font-weight: 800; font-size: 15px; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3); display: flex; align-items: center; justify-content: center; gap: 6px;"
-                    onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(234, 88, 12, 0.5)';"
-                    onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(234, 88, 12, 0.3)';">
-                    <span style="font-size: 18px;">✏️</span>
-                    <span>تعديل</span>
+                  style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px;">
+                  <button type="button" onclick="requestEditOrder()" class="track-action-btn btn btn-outline"
+                    style="padding: 11px 12px; font-size: 14px;">
+                    <span>طلب تعديل</span>
                   </button>
 
-                  <button onclick="requestCancelOrder()" class="track-action-btn"
-                    style="padding: 16px 12px; background: #fff; color: #3B2416; border: 2px solid #E0A526; border-radius: 10px; font-weight: 800; font-size: 15px; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3); display: flex; align-items: center; justify-content: center; gap: 6px;"
-                    onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(234, 88, 12, 0.5)';"
-                    onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(234, 88, 12, 0.3)';">
-                    <span style="font-size: 18px;">❌</span>
-                    <span>إلغاء</span>
+                  <button type="button" onclick="requestCancelOrder()" class="track-action-btn btn btn-outline"
+                    style="padding: 11px 12px; font-size: 14px; color: #8B1818 !important; border-color: #E2C6C6 !important;">
+                    <span>طلب إلغاء</span>
                   </button>
                 </div>
               </div>
             </div>
 
-            <div id="trackNoResults" style="display: none; margin-top: 30px;">
+            <div id="trackNoResults" style="display: none; margin-top: 22px;">
               <div
-                style="background: linear-gradient(135deg, #FBF1F0 0%, #F5DEDC 100%); border: 3px solid #C2410C; border-radius: 12px; padding: 20px; text-align: center;">
-                <div style="font-size: 48px; margin-bottom: 10px;">😕</div>
-                <p style="margin: 0; color: #3B2416; font-weight: 700; font-size: 16px;">
-                  لم يتم العثور على طلب بهذا الرقم
+                style="background: #FFFDFB; border: 1px solid #E2C6C6; border-radius: 10px; padding: 18px; text-align: center;">
+                <p style="margin: 0; color: #8B1818; font-weight: 700; font-size: 15px;">
+                  لم يتم العثور على طلب مسجل بهذا الرقم
                 </p>
-                <p style="margin: 10px 0 0 0; color: #3B2416; font-size: 14px;">
-                  تأكد من إدخال رقم الهاتف بشكل صحيح
+                <p style="margin: 6px 0 0 0; color: #66584E; font-size: 13.5px;">
+                  يرجى التأكد من كتابة رقم الهاتف المستخدم عند تسجيل الطلب بشكل صحيح
                 </p>
               </div>
             </div>
@@ -3734,7 +4116,7 @@
           value: Number(selectedProductPrice),
           currency: 'EGP'
         });
-        console.log('✅ Selected offer:', offer.name, '-', selectedProductPrice, 'EGP');
+        console.log('Selected offer:', offer.name, '-', selectedProductPrice, 'EGP');
       }
     }
 
@@ -3802,7 +4184,7 @@
         } else {
           fbq(method, eventName, data);
         }
-        console.log(`✅ Pixel Event [${method}]:`, eventName, data, options);
+        console.log(`Pixel Event [${method}]:`, eventName, data, options);
       }
     }
 
@@ -3924,7 +4306,7 @@
 
       // Prevent repeated button clicks / double submissions
       if (isSubmitting) {
-        console.warn('⚠️ Order submission already in progress.');
+        console.warn('Order submission already in progress.');
         return;
       }
 
@@ -3964,7 +4346,7 @@
       const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.innerHTML = '⏳ جاري تأكيد وتسجيل طلبك...';
+        submitBtn.innerHTML = 'جاري تسجيل طلبك...';
       }
 
       const now = new Date();
@@ -4072,7 +4454,7 @@
               logexaCapiEventId = firstImported.capi_event_id || logexaData.capi_event_id || null;
               logexaCapiSkipped = (firstImported.capi_sent === false || logexaData.capi_sent === false);
               orderConfirmed = true;
-              console.log('✅ [Logexa] Order synced with code:', logexaOrderCode);
+              console.log('[Logexa] Order synced with code:', logexaOrderCode);
             } else {
               throw new Error(logexaData?.message || logexaData?.error || 'تعذر معالجة الطلب في خادم الشحن');
             }
@@ -4083,7 +4465,7 @@
         } catch (logexaErr) {
           if (logexaErr.name === 'AbortError' || logexaErr.message?.includes('Failed to fetch') || logexaErr.message?.includes('NetworkError')) {
             networkFailedOrTimedOut = true;
-            console.warn('⚠️ [Logexa] Client timeout or network failure. Verifying idempotency with server...');
+            console.warn('[Logexa] Client timeout or network failure. Verifying idempotency with server...');
           } else {
             throw logexaErr;
           }
@@ -4108,25 +4490,25 @@
                 logexaCapiEventId = verifyData.capi_event_id || null;
                 logexaCapiSkipped = (verifyData.capi_sent === false);
                 orderConfirmed = true;
-                console.log('✅ [Logexa] Order confirmed via idempotency verification:', logexaOrderCode);
+                console.log('[Logexa] Order confirmed via idempotency verification:', logexaOrderCode);
               }
             }
           } catch (verifyErr) {
-            console.warn('⚠️ [Logexa] Idempotency probe also timed out:', verifyErr);
+            console.warn('[Logexa] Idempotency probe also timed out:', verifyErr);
           }
         }
 
         // If not confirmed, retain form data and present explicit retry
         if (!orderConfirmed || !logexaOrderCode) {
           Swal.fire({
-            title: '⚠️ تعذر استلام تأكيد الطلب',
-            text: 'حدث بطء أو انقطاع مؤقت في الاتصال بالإنترنت. بياناتك ما زالت محفوظة بالكامل، اضغطي على الزر أدناه لإعادة المحاولة فوراً.',
+            title: 'تعذر استلام تأكيد الطلب',
+            text: 'حدث بطء مؤقت في الاتصال بالإنترنت. بياناتك محفوظة بالكامل، اضغطي لإعادة المحاولة.',
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonText: '🔄 إعادة المحاولة الآن',
+            confirmButtonText: 'إعادة المحاولة',
             cancelButtonText: 'إغلاق',
-            confirmButtonColor: '#EA580C',
-            cancelButtonColor: '#6B5344'
+            confirmButtonColor: '#8B1818',
+            cancelButtonColor: '#66584E'
           }).then((result) => {
             if (result.isConfirmed) {
               document.getElementById('orderForm').dispatchEvent(new Event('submit', { cancelable: true }));
@@ -4175,43 +4557,55 @@
               num_items: packageQuantity,
               order_id: effectiveOrderId
             }, { eventID: resolvedPurchaseEventId });
-            console.log('✅ Pixel Purchase (dedup eventID):', resolvedPurchaseEventId);
+            console.log('Pixel Purchase (dedup eventID):', resolvedPurchaseEventId);
           }
         }
 
-        // Step 5: Display receipt confirmation modal
+        // Step 5: Display clean invoice receipt modal
         Swal.fire({
-          title: '🎉 تم تأكيد طلبك بنجاح!',
+          title: 'تم تسجيل طلبك بنجاح',
           html: `
-            <div style="text-align: right; padding: 15px;">
-              <div style="background: #FFF9F0; border: 1px solid #F7DDA0; padding: 10px; border-radius: 8px; margin-bottom: 12px; text-align: center;">
-                <span style="font-size: 0.9rem; color: #3B2416;">رقم الطلب في نظام الشحن:</span>
-                <strong style="font-size: 1.25rem; color: #3B2416; display: block; letter-spacing: 1px;">#${effectiveOrderId}</strong>
+            <div style="text-align: right; padding: 8px 4px; font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif; color: #231710;">
+              <div style="background: #FAF8F5; border: 1px solid #E5DDD0; padding: 12px; border-radius: 8px; margin-bottom: 14px; text-align: center;">
+                <span style="font-size: 13px; color: #66584E;">رقم الطلب المرجعي</span>
+                <strong style="font-size: 20px; color: #8B1818; display: block; letter-spacing: 0.5px; margin-top: 2px;">#${lgxEsc(effectiveOrderId)}</strong>
               </div>
-              <p style="font-size: 0.95rem; margin-bottom: 12px;"><strong>📋 بيانات الطلب:</strong></p>
-              <p style="margin: 6px 0; font-size: 0.9rem;"><strong>👤 الاسم:</strong> ${orderData.name}</p>
-              <p style="margin: 6px 0; font-size: 0.9rem;"><strong>📱 الهاتف الأساسي:</strong> ${orderData.phone}</p>
-              ${orderData.phone2 ? `<p style="margin: 6px 0; font-size: 0.9rem;"><strong>📱 الهاتف البديل:</strong> ${orderData.phone2}</p>` : ''}
-              <p style="margin: 6px 0; font-size: 0.9rem;"><strong>📍 المحافظة:</strong> ${orderData.governorate}</p>
-              ${orderData.notes ? `<p style="margin: 6px 0; font-size: 0.9rem;"><strong>📝 ملاحظات:</strong> ${orderData.notes}</p>` : ''}
-              <p style="margin: 6px 0; font-size: 0.9rem;"><strong>📦 العرض:</strong> ${orderTotals ? getOfferLabel(orderTotals) : orderData.product}</p>
-              <p style="margin: 6px 0; font-size: 0.9rem;"><strong>🔢 عدد البوكسات:</strong> ${packageQuantity} بوكس (البوكس = ماسك + سيروم)</p>
-              <p style="margin: 6px 0; font-size: 0.9rem;"><strong>💵 سعر المنتج:</strong> <strong style="color: #3B2416;">${orderData.price - (orderData.shipping || 0)} ج.م</strong></p>
-              <p style="margin: 6px 0; font-size: 0.9rem;"><strong>🚚 الشحن:</strong> <strong style="color: #3B2416;">${orderData.shipping > 0 ? orderData.shipping + ' ج.م' : 'مجاني'}</strong></p>
-              ${orderData.shipping > 0 ? '' : `<p style="margin: 6px 0; font-size: 0.85rem; color: #3B2416; font-weight: 700;">🚚 ${FREE_SHIPPING_TEXT}</p>`}
-              <div style="background: linear-gradient(135deg, #FFFDF8 0%, #FFF1D6 100%); padding: 10px; border-radius: 8px; margin: 10px 0; border: 2px solid #F2C14E;">
-                <p style="margin: 0; font-size: 1.1rem; font-weight: 800; color: #3B2416;"><strong>💰 الإجمالي النهائي:</strong> <span style="font-size: 1.3rem; color: #3B2416;">${orderData.price} جنيه</span></p>
+              <div style="border: 1px solid #ECE6DC; border-radius: 8px; padding: 12px 14px; font-size: 14px; line-height: 1.9;">
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid #F3EFE8; padding-bottom:4px;">
+                  <span style="color:#66584E;">الاسم</span><strong>${lgxEsc(orderData.name)}</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid #F3EFE8; padding:4px 0;">
+                  <span style="color:#66584E;">رقم الهاتف</span><strong>${lgxEsc(orderData.phone)}</strong>
+                </div>
+                ${orderData.phone2 ? `<div style="display:flex; justify-content:space-between; border-bottom:1px solid #F3EFE8; padding:4px 0;"><span style="color:#66584E;">هاتف بديل</span><strong>${lgxEsc(orderData.phone2)}</strong></div>` : ''}
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid #F3EFE8; padding:4px 0;">
+                  <span style="color:#66584E;">المحافظة</span><strong>${lgxEsc(orderData.governorate)}</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid #F3EFE8; padding:4px 0;">
+                  <span style="color:#66584E;">العرض</span><strong>${lgxEsc(orderTotals ? getOfferLabel(orderTotals) : orderData.product)}</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid #F3EFE8; padding:4px 0;">
+                  <span style="color:#66584E;">الكمية</span><strong>${packageQuantity} بوكس</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid #F3EFE8; padding:4px 0;">
+                  <span style="color:#66584E;">سعر المنتج</span><strong>${orderData.price - (orderData.shipping || 0)} ج.م</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; border-bottom:1px solid #F3EFE8; padding:4px 0;">
+                  <span style="color:#66584E;">الشحن</span><strong>${orderData.shipping > 0 ? orderData.shipping + ' ج.م' : 'مجاني (عند الاستلام)'}</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; padding-top:8px; font-size:16px;">
+                  <strong style="color:#231710;">الإجمالي عند الاستلام</strong><strong style="color:#8B1818;">${orderData.price} ج.م</strong>
+                </div>
               </div>
-              <p style="margin: 6px 0; font-size: 0.9rem;"><strong>📅 التاريخ:</strong> ${orderData.date} - ${orderData.time}</p>
-              <hr style="margin: 15px 0;">
-              <p style="font-size: 1rem; font-weight: 700; color: #3B2416;">✅ تم تأكيد الطلب بنجاح</p>
-              <p style="font-size: 0.85rem; margin-top: 8px;">🚚 هيتم التواصل معاكي من شركة الشحن لتسليم الطلب في خلال يومين</p>
+              <p style="font-size: 13px; color: #57483F; margin-top: 12px; text-align: center;">
+                سيتم التواصل معكِ من قِبل شركة الشحن لتسليم الطلب خلال 2 إلى 4 أيام عمل.
+              </p>
             </div>
           `,
           icon: 'success',
-          confirmButtonText: 'تمام، شكراً! 💖',
-          confirmButtonColor: '#EA580C',
-          width: window.innerWidth <= 768 ? '95%' : '600px',
+          confirmButtonText: 'إغلاق',
+          confirmButtonColor: '#8B1818',
+          width: window.innerWidth <= 768 ? '95%' : '540px',
           showClass: {
             popup: 'animate__animated animate__fadeInDown'
           }
@@ -4223,13 +4617,13 @@
         applyOffer(2, null);
 
       } catch (error) {
-        console.error('❌ Error during order creation:', error.message || error);
+        console.error('Error during order creation:', error.message || error);
         Swal.fire({
-          title: '❌ تعذر إرسال الطلب',
+          title: 'تعذر إرسال الطلب',
           text: error.message || 'حدث خطأ في الاتصال بالخادم. يرجى التحقق من اتصال الإنترنت والمحاولة مرة أخرى.',
           icon: 'error',
           confirmButtonText: 'حسناً',
-          confirmButtonColor: '#EA580C'
+          confirmButtonColor: '#8B1818'
         });
       } finally {
         isSubmitting = false;
@@ -4257,29 +4651,29 @@
 
       if (!phone) {
         Swal.fire({
-          title: '⚠️ من فضلك أدخل رقم الهاتف',
+          title: 'يرجى إدخال رقم الهاتف',
           icon: 'warning',
-          confirmButtonText: 'تمام',
-          confirmButtonColor: '#EA580C'
+          confirmButtonText: 'حسناً',
+          confirmButtonColor: '#8B1818'
         });
         return;
       }
 
       if (!validatePhone(phone)) {
         Swal.fire({
-          title: '⚠️ رقم هاتف غير صحيح',
-          text: 'برجاء إدخال رقم موبايل مصري صحيح يبدأ بـ 01',
+          title: 'رقم هاتف غير صحيح',
+          text: 'يرجى إدخال رقم موبايل مصري مكون من 11 رقماً ويبدأ بـ 01',
           icon: 'warning',
-          confirmButtonText: 'تمام',
-          confirmButtonColor: '#EA580C'
+          confirmButtonText: 'حسناً',
+          confirmButtonColor: '#8B1818'
         });
         return;
       }
 
       // Show loading
       Swal.fire({
-        title: '🔍 جاري البحث...',
-        text: 'برجاء الانتظار',
+        title: 'جاري البحث عن الطلب...',
+        text: 'يرجى الانتظار',
         allowOutsideClick: false,
         didOpen: () => {
           Swal.showLoading();
@@ -4291,7 +4685,7 @@
         Swal.close();
 
         if (res.status === 429) {
-          Swal.fire({ title: 'محاولات كثيرة', text: 'يرجى المحاولة بعد قليل أو التواصل معنا على واتساب', icon: 'warning', confirmButtonText: 'تمام', confirmButtonColor: '#EA580C' });
+          Swal.fire({ title: 'محاولات متكررة', text: 'يرجى المحاولة بعد قليل أو التواصل معنا عبر واتساب', icon: 'warning', confirmButtonText: 'حسناً', confirmButtonColor: '#8B1818' });
           return;
         }
         if (res.ok) {
@@ -4312,31 +4706,31 @@
         console.error('Error tracking order:', error);
         Swal.close();
         Swal.fire({
-          title: '❌ حدث خطأ',
-          text: 'برجاء المحاولة مرة أخرى',
+          title: 'تعذر إتمام البحث',
+          text: 'يرجى المحاولة مرة أخرى',
           icon: 'error',
-          confirmButtonText: 'تمام',
-          confirmButtonColor: '#EA580C'
+          confirmButtonText: 'حسناً',
+          confirmButtonColor: '#8B1818'
         });
       }
     }
 
     function displayOrderDetails(order) {
       const detailsDiv = document.getElementById('orderDetails');
-      const row = (label, value, style) => `
-        <div style="margin-bottom: 10px;">
-          <div style="color: #3B2416; font-size: 13px; font-weight: 600; margin-bottom: 4px;">${label}</div>
-          <div style="${style || 'color: #3B2416; font-size: 16px; font-weight: 700;'}">${lgxEsc(value)}</div>
+      const row = (label, value, strongStyle) => `
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 7px 0; border-bottom: 1px solid #F3EFE8; font-size: 14px;">
+          <span style="color: #66584E; font-weight: 500;">${label}</span>
+          <strong style="${strongStyle || 'color: #231710; font-weight: 700;'}">${lgxEsc(value)}</strong>
         </div>`;
       detailsDiv.innerHTML =
-        row('🧾 رقم الطلب:', '#' + order.order_code) +
-        row('📦 المنتج:', order.product) +
-        row('🔢 الكمية:', order.quantity || 1) +
-        row('💰 الإجمالي:', order.price + ' جنيه', 'color: #3B2416; font-size: 20px; font-weight: 900;') +
-        row('🚚 الحالة:', order.status || 'قيد التجهيز') +
-        `<div style="margin-top: 12px; padding-top: 12px; border-top: 2px dashed #F2C14E;">
-          <div style="color: #3B2416; font-size: 13px; font-weight: 600; margin-bottom: 4px;">📅 تاريخ الطلب:</div>
-          <div style="color: #3B2416; font-size: 14px; font-weight: 600;">${lgxEsc(order.date)} - ${lgxEsc(order.time)}</div>
+        row('رقم الطلب', '#' + order.order_code, 'color: #8B1818; font-weight: 800; font-size: 15px;') +
+        row('العرض', order.product) +
+        row('الكمية', (order.quantity || 1) + ' بوكس') +
+        row('الإجمالي', order.price + ' ج.م', 'color: #231710; font-size: 16px; font-weight: 800;') +
+        row('حالة الطلب', order.status || 'قيد التجهيز') +
+        `<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-top: 8px; font-size: 13px;">
+          <span style="color: #66584E;">تاريخ التسجيل</span>
+          <span style="color: #4A3B32; font-weight: 600;">${lgxEsc(order.date)} - ${lgxEsc(order.time)}</span>
         </div>`;
     }
 
@@ -4344,9 +4738,9 @@
       if (!currentOrderData) return;
 
       const message = `مرحباً، بخصوص طلبي رقم #${currentOrderData.order_code}
-📱 رقم الهاتف: ${currentTrackedPhone}
-📦 المنتج: ${currentOrderData.product}
-💰 الإجمالي: ${currentOrderData.price} جنيه
+رقم الهاتف: ${currentTrackedPhone}
+العرض: ${currentOrderData.product}
+الإجمالي: ${currentOrderData.price} جنيه
 
 أرغب في تعديل طلبي، برجاء التواصل معي.`;
 
@@ -4358,20 +4752,20 @@
       if (!currentOrderData) return;
 
       Swal.fire({
-        title: '⚠️ هل أنت متأكد من إلغاء الطلب؟',
-        text: 'سيتم التواصل معك عبر واتساب لتأكيد الإلغاء',
+        title: 'تأكيد طلب الإلغاء',
+        text: 'سيتم فتح محادثة واتساب مع خدمة العملاء لتأكيد إلغاء الطلب',
         icon: 'warning',
         showCancelButton: true,
-        confirmButtonColor: '#EA580C',
-        cancelButtonColor: '#6B5344',
-        confirmButtonText: 'نعم، إلغاء الطلب',
+        confirmButtonColor: '#8B1818',
+        cancelButtonColor: '#66584E',
+        confirmButtonText: 'متابعة لإلغاء الطلب',
         cancelButtonText: 'تراجع'
       }).then((result) => {
         if (result.isConfirmed) {
           const message = `مرحباً، بخصوص طلبي رقم #${currentOrderData.order_code}
-📱 رقم الهاتف: ${currentTrackedPhone}
-📦 المنتج: ${currentOrderData.product}
-💰 الإجمالي: ${currentOrderData.price} جنيه
+رقم الهاتف: ${currentTrackedPhone}
+العرض: ${currentOrderData.product}
+الإجمالي: ${currentOrderData.price} جنيه
 
 أرغب في إلغاء طلبي، برجاء التواصل معي.`;
 
