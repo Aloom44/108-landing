@@ -2966,28 +2966,124 @@
     }
     .hero-offer-strip {
       background: #FFFFFF;
-      border: 1px solid #E5E7EB;
-      border-right: 3px solid #6B1D2B;
-      border-radius: 10px;
-      padding: 12px 16px;
+      border: 1.5px solid rgba(107, 29, 43, 0.22);
+      border-radius: 14px;
+      padding: 0;
       margin-bottom: 22px;
-      display: inline-flex;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 460px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(107, 29, 43, 0.07);
+    }
+    .hero-offer-head {
+      background: #6B1D2B;
+      color: #FFFFFF;
+      padding: 7px 14px;
+      display: flex;
       align-items: center;
-      flex-wrap: wrap;
+      justify-content: space-between;
       gap: 10px;
     }
-    .hero-offer-strip strong {
-      font-size: 15px;
+    .hero-offer-head-title {
+      font-size: 12.5px;
       font-weight: 600;
-      color: #111827;
+      color: #FFFFFF;
+      letter-spacing: 0.01em;
     }
-    .hero-offer-strip span {
-      font-size: 13px;
+    .hero-offer-deadline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
       font-weight: 600;
+      white-space: nowrap;
+    }
+    .hero-offer-deadline::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #F7F1E8;
+      display: inline-block;
+    }
+    .hero-offer-body {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #FFFFFF;
+    }
+    .hero-offer-price-col {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .hero-offer-caption {
+      font-size: 12px;
+      font-weight: 500;
+      color: #6B7280;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .hero-offer-prices {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      white-space: nowrap;
+    }
+    .hero-offer-now {
+      font-family: 'Alexandria', sans-serif;
+      font-size: 23px;
+      font-weight: 700;
       color: #6B1D2B;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-offer-was {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #9CA3AF;
+      text-decoration: line-through;
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-offer-divider {
+      width: 1px;
+      height: 38px;
+      background: #E5E7EB;
+      flex-shrink: 0;
+    }
+    .hero-offer-perk-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      text-align: left;
+      flex-shrink: 0;
+    }
+    .hero-offer-save-pill {
       background: #F8EEF0;
-      padding: 3px 10px;
+      color: #6B1D2B;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
       border-radius: 6px;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .hero-offer-ship {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1F2937;
+      line-height: 1.35;
+      white-space: nowrap;
     }
     .hero-cta-row {
       display: flex;
@@ -3805,8 +3901,24 @@
           </p>
 
           <div class="hero-offer-strip">
-            <strong>خصم رأس السنة حتى 30/12 فقط: البوكس 600 ج.م بدلاً من 850 ج.م</strong>
-            <span>شحن مجاني لـ 2 و3 بوكس</span>
+            <div class="hero-offer-head">
+              <span class="hero-offer-head-title">عرض رأس السنة</span>
+              <span class="hero-offer-deadline">حتى 30/12 فقط</span>
+            </div>
+            <div class="hero-offer-body">
+              <div class="hero-offer-price-col">
+                <span class="hero-offer-caption">سعر البوكس (ماسك + سيروم)</span>
+                <div class="hero-offer-prices">
+                  <span class="hero-offer-now">600 ج.م</span>
+                  <span class="hero-offer-was">850 ج.م</span>
+                </div>
+              </div>
+              <span class="hero-offer-divider" aria-hidden="true"></span>
+              <div class="hero-offer-perk-col">
+                <span class="hero-offer-save-pill">خصم 250 ج.م للبوكس</span>
+                <span class="hero-offer-ship">+ شحن مجاني لـ 2 و3 بوكس</span>
+              </div>
+            </div>
           </div>
 
           <div class="hero-cta-row">
