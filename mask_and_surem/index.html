@@ -3442,17 +3442,28 @@
 
     /* المراجعات والأسئلة الشائعة وتتبع الطلب */
     #testimonials-sec { background: #F7F1E8; }
-    .review-card {
+    .review-shot-card {
       background: #FFFFFF;
-      border: 1px solid #E5E7EB;
-      border-top: 3px solid #6B1D2B;
+      border: 1px solid #D1D5DB;
       border-radius: 12px;
-      padding: 18px;
-      box-shadow: none;
+      padding: 8px;
+      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
     }
-    .review-quote { color: #D1D5DB; }
-    .review-card blockquote { font-size: 16px; line-height: 1.7; color: #1F2937; }
-    .review-card figcaption { color: #6B1D2B; font-weight: 600; font-size: 14.5px; margin-top: 12px; }
+    .review-shot-card a {
+      display: block;
+      width: 100%;
+    }
+    .review-shot-card img {
+      width: 100% !important;
+      height: auto !important;
+      object-fit: contain !important;
+      border-radius: 8px;
+      display: block;
+    }
     .swiper-testimonials .swiper-pagination-bullet-active { background: #6B1D2B; }
 
     #faq { background: #FFFFFF; border-top: 1px solid #E5E7EB; }
@@ -3963,32 +3974,32 @@
       <div class="swiper swiper-testimonials">
         <div class="swiper-wrapper">
           <div class="swiper-slide">
-            <figure class="review-card">
-              <div class="review-quote" aria-hidden="true">”</div>
-              <blockquote>المنتج ده خفيف على الشعر جدا وما بيثقلهوش، بيدي نعومة من غير ما يسيب دهون أو يبان. كمان سهل الاستخدام وريحته هادية ومريحة وتفضل فترة طويلة. من أول استخدام حسيت فرق في ملمس وشكل الشعر، بقى أسهل في التصفيف ومظهره صحي وأكثر حيوية.</blockquote>
-              <figcaption>— هبة</figcaption>
-            </figure>
+            <div class="review-shot-card">
+              <a href="./assets/review-1.webp" data-fancybox="reviews">
+                <img src="./assets/review-1.webp" width="800" height="779" loading="lazy" decoding="async" alt="رأي عميلة بعد استلام مجموعة كارسيل الأصلية" />
+              </a>
+            </div>
           </div>
           <div class="swiper-slide">
-            <figure class="review-card">
-              <div class="review-quote" aria-hidden="true">”</div>
-              <blockquote>من أفضل المنتجات اللي جربتها للشعر بجد. الماسك غني بالكولاجين بيرطب الشعر من العمق ويعالج التلف والهيشان والسيروم خفيف ومميز وبيحمي من الحرارة ويسيب الشعر ناعم واللمعة بتفضل طول اليوم. من أول استخدام حسيت بالفرق، ومع الالتزام بالمنتج النتيجة بتكون مذهلة. المنتج أصلي وعالي الجودة وفيه كل علامات الأصالة من الباركود لحد تاريخ الإنتاج. بصراحة يستحق كل جنيه وأنصح بيه لكل حد عايز شعر صحي ولامع</blockquote>
-              <figcaption>— علا</figcaption>
-            </figure>
+            <div class="review-shot-card">
+              <a href="./assets/review-3.webp" data-fancybox="reviews">
+                <img src="./assets/review-3.webp" width="800" height="779" loading="lazy" decoding="async" alt="تعليقات وتجارب عميلات كارسيل" />
+              </a>
+            </div>
           </div>
           <div class="swiper-slide">
-            <figure class="review-card">
-              <div class="review-quote" aria-hidden="true">”</div>
-              <blockquote>كصاحبة صالون وبشتغل مع عميلات كتير، المنتج ده من أفضل المنتجات اللي جربتها! بستخدمه في الصالون مع العميلات وبوصي بيه دايماً. النتائج واضحة وسريعة، خصوصاً للشعر التالف من الصبغات والبروتين. العميلات كلهم راضيين ومعظمهم بيرجعوا يشتروه تاني. منتج اصلي 100% وجودة ممتازة، أنصح بيه بقوة!</blockquote>
-              <figcaption>— سارة</figcaption>
-            </figure>
+            <div class="review-shot-card">
+              <a href="./assets/review-4.webp" data-fancybox="reviews">
+                <img src="./assets/review-4.webp" width="800" height="779" loading="lazy" decoding="async" alt="مراجعات العميلات لمجموعة كارسيل كولاجين" />
+              </a>
+            </div>
           </div>
           <div class="swiper-slide">
-            <figure class="review-card">
-              <div class="review-quote" aria-hidden="true">”</div>
-              <blockquote>المنتج ده فعلاً غيّر شعري! كان عندي مشكلة تقصف رهيبة وجفاف، بس الماسك بيرطب بعمق والسيروم بيحمي من الحرارة. النتيجة واضحة من أول استخدام - شعري بقى أكثر حيوية ولمعان. الريحة كمان لطيفة جداً مش زي المنتجات التانية.</blockquote>
-              <figcaption>— نورهان</figcaption>
-            </figure>
+            <div class="review-shot-card">
+              <a href="./assets/review-2.webp" data-fancybox="reviews">
+                <img src="./assets/review-2.webp" width="800" height="377" loading="lazy" decoding="async" alt="تعليق عميلة على صفحة تاج الجمال" />
+              </a>
+            </div>
           </div>
         </div>
         <div class="swiper-pagination"></div>
@@ -4291,23 +4302,19 @@
         hideClass: 'fancybox-zoomOut',
       });
 
-      // Testimonials slider (mobile-first)
+      // Testimonials slider (real customer comment screenshots)
       new Swiper('.swiper-testimonials', {
-        slidesPerView: 1,
-        spaceBetween: 16,
-        loop: true,
+        slidesPerView: 1.12,
+        spaceBetween: 12,
+        loop: false,
         autoHeight: true,
         pagination: {
           el: '.swiper-testimonials .swiper-pagination',
           clickable: true,
         },
         breakpoints: {
-          640: { slidesPerView: 2 },
-          1024: { slidesPerView: 3 }
-        },
-        autoplay: {
-          delay: 7000,
-          disableOnInteraction: true,
+          640: { slidesPerView: 2.1, spaceBetween: 16 },
+          1024: { slidesPerView: 3, spaceBetween: 18 }
         }
       });
     });
