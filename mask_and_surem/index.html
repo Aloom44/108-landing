@@ -3045,33 +3045,43 @@
     .hero-slide-card {
       position: relative;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       background: #F4EEE2;
+      min-height: 450px;
     }
     .hero-slide-card a {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
       cursor: zoom-in;
     }
     .hero-product-stage .hero-main-img {
       width: 100%;
-      max-width: 460px;
+      max-width: 450px;
+      max-height: 450px;
       height: auto;
       aspect-ratio: 1 / 1;
       object-fit: contain;
       display: block;
       margin: 0 auto;
-      padding-top: 18px;
+    }
+    .hero-product-stage .hero-main-img.is-real-photo {
+      width: auto;
+      max-width: 100%;
+      max-height: 412px;
+      aspect-ratio: auto;
+      border-radius: 14px;
+      border: 1px solid #DFD6C7;
+      box-shadow: 0 6px 20px rgba(17, 24, 39, 0.09);
     }
     .hero-real-badge {
-      position: absolute;
-      top: 2px;
-      left: 50%;
-      transform: translateX(-50%);
+      display: inline-block;
+      margin-bottom: 8px;
       white-space: nowrap;
-      z-index: 3;
-      background: rgba(255, 255, 255, 0.94);
+      background: #FFFFFF;
       color: #6B1D2B;
       border: 1px solid rgba(107, 29, 43, 0.24);
       border-radius: 999px;
@@ -3079,8 +3089,7 @@
       font-size: 12.5px;
       font-weight: 600;
       line-height: 1.4;
-      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.06);
-      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(17, 24, 39, 0.05);
     }
     .hero-thumbs {
       display: grid;
@@ -3118,7 +3127,7 @@
       height: 40px !important;
       max-width: 40px !important;
       aspect-ratio: 1 / 1;
-      object-fit: contain;
+      object-fit: cover;
       border-radius: 6px;
       background: #F4EEE2;
       flex-shrink: 0;
@@ -3663,13 +3672,15 @@
       .hero-cta-row .btn-primary { width: 100%; }
       .hero-verify-minor { text-align: center; font-size: 13.5px; }
       .hero-meta-bar { gap: 6px 10px; font-size: 13px; }
-      .hero-product-stage .hero-main-img { max-width: 310px; }
+      .hero-slide-card { min-height: 322px; }
+      .hero-product-stage .hero-main-img { max-width: 310px; max-height: 310px; }
+      .hero-product-stage .hero-main-img.is-real-photo { max-height: 286px; max-width: 310px; border-radius: 12px; }
       .hero-gallery-swiper { max-width: 320px; }
-      .hero-thumbs { max-width: 340px; gap: 6px; margin-top: 6px; }
+      .hero-thumbs { max-width: 340px; gap: 6px; margin-top: 8px; }
       .hero-thumb-btn { padding: 5px 6px; gap: 5px; }
       .hero-thumb-btn img { width: 34px !important; height: 34px !important; max-width: 34px !important; }
       .hero-thumb-label { font-size: 10.5px; line-height: 1.25; }
-      .hero-real-badge { font-size: 11.5px; padding: 3px 12px; top: 0; }
+      .hero-real-badge { font-size: 11.5px; padding: 3px 12px; margin-bottom: 6px; }
       .sec { padding: 36px 0; }
       .sec-sub, .order-sub { font-size: 16px !important; margin-bottom: 18px; }
       .burgundy-pillars { grid-template-columns: 1fr; gap: 16px; }
@@ -3770,17 +3781,17 @@
                 <div class="hero-slide-card">
                   <span class="hero-real-badge">صورة على الطبيعة — بتغليف المصنع</span>
                   <a href="./assets/hero-real-sealed.webp" data-fancybox="hero-gallery" data-caption="صورة حقيقية للمنتج على الطبيعة بتغليف وبرشام المصنع الأصلي">
-                    <img class="hero-main-img" src="./assets/hero-real-sealed.webp" width="960" height="960" loading="eager" decoding="async"
+                    <img class="hero-main-img is-real-photo" src="./assets/hero-real-sealed.webp" width="960" height="960" loading="eager" decoding="async"
                       alt="صورة حقيقية على الطبيعة لمجموعة كارسيل مغلفة بتغليف المصنع" />
                   </a>
                 </div>
               </div>
               <div class="swiper-slide">
                 <div class="hero-slide-card">
-                  <span class="hero-real-badge">صورة على الطبيعة — قوام الماسك من الداخل</span>
-                  <a href="./assets/hero-real-open.webp" data-fancybox="hero-gallery" data-caption="صورة حقيقية للمنتج على الطبيعة توضح قوام ماسك الكولاجين الأصلي مع السيروم">
-                    <img class="hero-main-img" src="./assets/hero-real-open.webp" width="960" height="960" loading="lazy" decoding="async"
-                      alt="صورة حقيقية على الطبيعة لقوام ماسك كارسيل من الداخل مع السيروم" />
+                  <span class="hero-real-badge">صورة على الطبيعة — قوام الماسك مع العلبة</span>
+                  <a href="./assets/hero-real-open.webp" data-fancybox="hero-gallery" data-caption="صورة حقيقية للمنتج على الطبيعة توضح قوام ماسك الكولاجين الأصلي مع السيروم والعلبة">
+                    <img class="hero-main-img is-real-photo" src="./assets/hero-real-open.webp" width="805" height="960" loading="lazy" decoding="async"
+                      alt="صورة حقيقية على الطبيعة لقوام ماسك كارسيل من الداخل مع السيروم والعلبة" />
                   </a>
                 </div>
               </div>
