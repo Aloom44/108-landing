@@ -3115,8 +3115,8 @@
                     'http://localhost:8000/api/orders/import-orders/'
                 );
 
-                // Host-relative endpoints if hosted on live backend server (excluding static hosts like github.io / karsell.store)
-                if (apiBaseUrl && !apiBaseUrl.includes('github.io') && !apiBaseUrl.includes('karsell.store')) {
+                // Host-relative endpoints if hosted on live backend server (excluding static hosts like github.io / karsell.store / tajelgamal.theplatformapp.store)
+                if (apiBaseUrl && !apiBaseUrl.includes('github.io') && !apiBaseUrl.includes('karsell.store') && !apiBaseUrl.includes('tajelgamal.theplatformapp.store')) {
                     candidateEndpoints.push(
                         `${apiBaseUrl}/api/orders/batch-import/`,
                         `${apiBaseUrl}/api/orders/import-orders/`
