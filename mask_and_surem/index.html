@@ -3313,114 +3313,181 @@
       display: none !important;
     }
 
-    /* قسم العروض: الكارت المختار عنابي #6B1D2B، والاتنين التانيين أبيض بحدود رمادية #D1D5DB */
+    /* قسم العروض: بطاقات أفقية مدمجة واحترافية — المختار عنابي #6B1D2B، والباقي أبيض بحدود رمادية #D1D5DB */
     .order-section {
       background: #FFFFFF;
       border-top: 1px solid #E5E7EB;
       padding: 56px 0;
     }
+    .offers-row,
+    .offers-row.offers-eid {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 12px !important;
+    }
     .offer-card,
     .offer-card.featured,
-    .offer-card.side {
+    .offer-card.side,
+    .offer-card.entry,
+    .offer-card.secondary {
       background: #FFFFFF !important;
-      border: 1px solid #D1D5DB !important;
-      border-radius: 12px;
-      padding: 20px 18px;
+      border: 1.5px solid #D1D5DB !important;
+      border-radius: 12px !important;
+      padding: 14px 15px !important;
       box-shadow: none !important;
       transform: none !important;
-      opacity: 1;
-      gap: 10px;
+      opacity: 1 !important;
+      order: unset !important;
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 10px !important;
+      text-align: right !important;
       color: #1F2937;
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .offer-card::before,
+    .offer-card::after,
+    .offer-card.selected::before,
+    .offer-card.selected::after {
+      display: none !important;
+      content: none !important;
     }
     .offer-card:hover {
       border-color: #9CA3AF !important;
     }
-    .offer-badge {
-      background: #F3F4F6 !important;
-      color: #374151 !important;
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 12.5px;
-      font-weight: 600;
+    .offer-tier-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .offer-radio {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 1.5px solid #9CA3AF;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .offer-radio::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: transparent;
+      transition: background 0.18s ease;
+    }
+    .offer-tier-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .offer-tier-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 7px;
     }
     .offer-title {
-      font-size: 20px;
+      font-family: 'Alexandria', sans-serif;
+      font-size: 16px !important;
+      font-weight: 700 !important;
       color: #111827;
+      line-height: 1.3;
+      margin: 0;
+      white-space: nowrap;
+    }
+    .offer-badge {
+      background: #F8EEF0 !important;
+      color: #6B1D2B !important;
+      border-radius: 5px !important;
+      padding: 2px 7px !important;
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      line-height: 1.35;
+      white-space: nowrap;
     }
     .offer-value {
-      font-size: 15px;
-      color: #4B5563;
-      font-weight: 500;
+      font-size: 13px !important;
+      color: #4B5563 !important;
+      font-weight: 400 !important;
+      line-height: 1.4;
+      margin: 0;
+      white-space: nowrap;
+    }
+    .offer-tier-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      flex-shrink: 0;
+      text-align: left;
+    }
+    .offer-price-top {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .offer-price-new {
+      font-family: 'Alexandria', sans-serif;
+      font-size: 18.5px !important;
+      font-weight: 700 !important;
+      color: #111827;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .offer-price-old {
+      font-size: 12px !important;
+      color: #9CA3AF !important;
+      text-decoration: line-through;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
     .offer-save {
       color: #6B1D2B !important;
       background: #F8EEF0 !important;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .offer-price-old {
-      font-size: 14px;
-      color: #6B7280;
-    }
-    .offer-price-new {
-      font-size: 26px !important;
-      font-weight: 700 !important;
-      color: #111827;
-      font-variant-numeric: tabular-nums;
-    }
-    .offer-list {
-      color: #4B5563 !important;
-      font-weight: 400;
-      font-size: 14px;
-    }
-    .offer-list li {
-      font-size: 14px;
-      line-height: 1.6;
-    }
-    .offer-cta {
-      border-radius: 8px;
-      background: #FFFFFF !important;
-      color: #1F2937 !important;
-      border: 1px solid #D1D5DB !important;
-      font-size: 15px;
-      font-weight: 600;
-      padding: 11px 16px;
-      box-shadow: none !important;
+      padding: 2px 8px !important;
+      border-radius: 5px !important;
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      line-height: 1.35;
+      white-space: nowrap;
     }
 
     /* حالة الكارت المختار: عنابي كامل #6B1D2B */
     .offer-card.selected {
       background: #6B1D2B !important;
-      border: 2px solid #6B1D2B !important;
+      border-color: #6B1D2B !important;
       color: #FFFFFF !important;
-      box-shadow: 0 10px 26px rgba(107, 29, 43, 0.18) !important;
+      box-shadow: 0 8px 22px rgba(107, 29, 43, 0.18) !important;
     }
-    .offer-card.selected::before { display: none !important; }
-    .offer-card.selected::after {
-      content: 'محدد';
-      top: 10px;
-      left: 10px;
-      background: rgba(255, 255, 255, 0.18) !important;
-      color: #FFFFFF !important;
-      padding: 3px 10px;
-      border-radius: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
+    .offer-card.selected .offer-radio {
+      border-color: #FFFFFF;
+      background: transparent;
     }
-    .offer-card.selected .offer-badge {
-      background: rgba(255, 255, 255, 0.16) !important;
-      color: #FFFFFF !important;
+    .offer-card.selected .offer-radio::after {
+      background: #FFFFFF;
     }
     .offer-card.selected .offer-title,
     .offer-card.selected .offer-price-new {
       color: #FFFFFF !important;
     }
-    .offer-card.selected .offer-value,
-    .offer-card.selected .offer-list,
-    .offer-card.selected .offer-list li {
-      color: rgba(255, 255, 255, 0.9) !important;
+    .offer-card.selected .offer-value {
+      color: rgba(255, 255, 255, 0.88) !important;
+    }
+    .offer-card.selected .offer-badge {
+      background: rgba(255, 255, 255, 0.18) !important;
+      color: #FFFFFF !important;
     }
     .offer-card.selected .offer-price-old {
       color: rgba(255, 255, 255, 0.65) !important;
@@ -3428,12 +3495,6 @@
     .offer-card.selected .offer-save {
       background: #F7F1E8 !important;
       color: #6B1D2B !important;
-    }
-    .offer-card.selected .offer-cta {
-      background: #FFFFFF !important;
-      color: #6B1D2B !important;
-      border-color: #FFFFFF !important;
-      font-weight: 700;
     }
 
     /* الفورم وحقول الإدخال بحدود رمادية نظيفة بدون بني أو أخضر */
@@ -3851,20 +3912,20 @@
   </section>
 
   <!-- FULL-BLEED BURGUNDY BAND #1 (Visual Rhythm Break after Before/After) -->
-  <section class="full-bleed-burgundy" aria-label="ضمانات الطلب">
+  <section class="full-bleed-burgundy" aria-label="مميزات المجموعة">
     <div class="container">
       <div class="burgundy-pillars">
         <div class="burgundy-pillar">
-          <strong>منتج أصلي بالباركود</strong>
-          <span>علامة مائية وحفر أصلي وتاريخ إنتاج مطبوع على كل عبوة</span>
+          <strong>تركيبة الكولاجين والأرجان</strong>
+          <span>ترميم عميق للشعر المجهد من الصبغة والحرارة بدون ثقل</span>
         </div>
         <div class="burgundy-pillar">
-          <strong>معاينة الطلب قبل الدفع</strong>
-          <span>افحصي العبوات وتأكدي من الأصالة أمام المندوب قبل السداد</span>
+          <strong>حجم يكفي لعدة أشهر</strong>
+          <span>عبوة ماسك 500 مل + سيروم أرجان 50 مل بتركيز عالٍ</span>
         </div>
         <div class="burgundy-pillar">
-          <strong>شحن مجاني لـ 2 و3 بوكس</strong>
-          <span>توصيل خلال 2 إلى 4 أيام عمل لجميع المحافظات والدفع عند الاستلام</span>
+          <strong>توصيل سريع لكل المحافظات</strong>
+          <span>خلال 2 إلى 4 أيام عمل مع شحن مجاني لباقة 2 و3 بوكس</span>
         </div>
       </div>
     </div>
@@ -3942,63 +4003,71 @@
       <div class="order-grid">
         <div class="offers-section">
           <h2 class="order-title">عروض رأس السنة — اختاري باقتك</h2>
-          <p class="order-sub" style="color: #4B5563; margin-bottom: 16px; line-height: 1.7;">
-            كل بوكس يحتوي على (ماسك الكولاجين + سيروم الأرجان) • شحن مجاني عند طلب 2 أو 3 بوكس • الدفع عند الاستلام بعد المعاينة
+          <p class="order-sub" style="color: #4B5563; margin-bottom: 12px; line-height: 1.6;">
+            البوكس يشمل: ماسك الكولاجين (500 مل) + سيروم الأرجان (50 مل)
           </p>
 
           <div class="offers-row offers-eid">
-            <div class="offer-card featured" data-boxes="2" onclick="selectOffer(2, this)">
-              <span class="offer-badge">الأكثر طلباً • شحن مجاني</span>
-              <div class="offer-title">عرض 2 بوكس</div>
-              <div class="offer-value">2 ماسك + 2 سيروم</div>
-              <div class="offer-save">خصم 500 ج.م + شحن مجاني</div>
-              <div class="offer-price">
-                <span class="offer-price-old">1,700 ج.م</span>
-                <span class="offer-price-new">1,200 ج.م</span>
+            <div class="offer-card side entry" data-boxes="1" onclick="selectOffer(1, this)">
+              <div class="offer-tier-right">
+                <span class="offer-radio" aria-hidden="true"></span>
+                <div class="offer-tier-info">
+                  <div class="offer-tier-head">
+                    <span class="offer-title">باقة 1 بوكس</span>
+                  </div>
+                  <div class="offer-value">ماسك + سيروم • شحن 50 ج.م</div>
+                </div>
               </div>
-              <ul class="offer-list">
-                <li>شامل الشحن المجاني</li>
-                <li>الدفع عند الاستلام</li>
-                <li>معاينة الطلب قبل الدفع</li>
-              </ul>
-              <button type="button" class="offer-cta">اختيار العرض</button>
+              <div class="offer-tier-left">
+                <div class="offer-price-top">
+                  <span class="offer-price-old">850</span>
+                  <span class="offer-price-new">600 ج.م</span>
+                </div>
+                <span class="offer-save">وفّري 250 ج.م</span>
+              </div>
+            </div>
+
+            <div class="offer-card featured" data-boxes="2" onclick="selectOffer(2, this)">
+              <div class="offer-tier-right">
+                <span class="offer-radio" aria-hidden="true"></span>
+                <div class="offer-tier-info">
+                  <div class="offer-tier-head">
+                    <span class="offer-title">باقة 2 بوكس</span>
+                    <span class="offer-badge">الأكثر طلباً</span>
+                  </div>
+                  <div class="offer-value">2 ماسك + 2 سيروم • شحن مجاني</div>
+                </div>
+              </div>
+              <div class="offer-tier-left">
+                <div class="offer-price-top">
+                  <span class="offer-price-old">1,700</span>
+                  <span class="offer-price-new">1,200 ج.م</span>
+                </div>
+                <span class="offer-save">وفّري 500 ج.م</span>
+              </div>
             </div>
 
             <div class="offer-card side secondary" data-boxes="3" onclick="selectOffer(3, this)">
-              <span class="offer-badge">أكبر توفير • شحن مجاني</span>
-              <div class="offer-title">عرض 3 بوكس</div>
-              <div class="offer-value">3 ماسك + 3 سيروم</div>
-              <div class="offer-save">خصم 850 ج.م + شحن مجاني</div>
-              <div class="offer-price">
-                <span class="offer-price-old">2,550 ج.م</span>
-                <span class="offer-price-new">1,700 ج.م</span>
+              <div class="offer-tier-right">
+                <span class="offer-radio" aria-hidden="true"></span>
+                <div class="offer-tier-info">
+                  <div class="offer-tier-head">
+                    <span class="offer-title">باقة 3 بوكس</span>
+                    <span class="offer-badge">أكبر توفير</span>
+                  </div>
+                  <div class="offer-value">3 ماسك + 3 سيروم • شحن مجاني</div>
+                </div>
               </div>
-              <ul class="offer-list">
-                <li>شامل الشحن المجاني</li>
-                <li>الدفع عند الاستلام</li>
-                <li>معاينة الطلب قبل الدفع</li>
-              </ul>
-              <button type="button" class="offer-cta">اختيار العرض</button>
-            </div>
-
-            <div class="offer-card side entry" data-boxes="1" onclick="selectOffer(1, this)">
-              <span class="offer-badge">عرض رأس السنة</span>
-              <div class="offer-title">عرض 1 بوكس</div>
-              <div class="offer-value">1 ماسك + 1 سيروم</div>
-              <div class="offer-save">خصم 250 ج.م</div>
-              <div class="offer-price">
-                <span class="offer-price-old">850 ج.م</span>
-                <span class="offer-price-new">600 ج.م</span>
+              <div class="offer-tier-left">
+                <div class="offer-price-top">
+                  <span class="offer-price-old">2,550</span>
+                  <span class="offer-price-new">1,700 ج.م</span>
+                </div>
+                <span class="offer-save">وفّري 850 ج.م</span>
               </div>
-              <ul class="offer-list">
-                <li>+ 50 ج.م شحن (الإجمالي 650 ج.م)</li>
-                <li>الدفع عند الاستلام</li>
-                <li>معاينة الطلب قبل الدفع</li>
-              </ul>
-              <button type="button" class="offer-cta">اختيار العرض</button>
             </div>
           </div>
-          <div class="bulk-note">لطلبات الجملة والصالونات والكميات الكبيرة — <a href="https://wa.me/201515697085?text=مرحباً،%20عايزة%20أستفسر%20عن%20عروض%20التجار%20والكميات%20الكبيرة%20لماسك%20وسيروم%20كارسيل" target="_blank" rel="noopener">تواصلي معنا عبر واتساب</a></div>
+          <div class="bulk-note">لطلبات الجملة والصالونات — <a href="https://wa.me/201515697085?text=مرحباً،%20عايزة%20أستفسر%20عن%20عروض%20التجار%20والكميات%20الكبيرة%20لماسك%20وسيروم%20كارسيل" target="_blank" rel="noopener">تواصلي معنا عبر واتساب</a></div>
         </div>
 
         <div>
@@ -4110,13 +4179,6 @@
                 placeholder="مواعيد الاستلام المفضلة، تعليمات خاصة، وغير ذلك..."></textarea>
             </div>
 
-            <div class="reassurance-strip">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-              <div>
-                <strong>معاينة الطلب قبل الدفع:</strong> يمكنك فحص العبوات والتأكد من الشعار المحفور والباركود الأصلي أمام المندوب قبل السداد.
-              </div>
-            </div>
-
             <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px 24px; font-size: 16px;">
               تأكيد الطلب
             </button>
@@ -4189,7 +4251,7 @@
           </div>
           <div class="faq-a">
             <div class="faq-a-content">
-              تأتي العبوة الأصلية بشعار Karseell محفوراً على الغطاء، وعلامة مائية أصلية، وباركود مطبوع مع تاريخ الإنتاج والانتهاء. كما أن <strong>المعاينة قبل الاستلام</strong> متاحة لفحص العبوة أمام المندوب قبل الدفع.
+              تأتي العبوة الأصلية بشعار Karseell محفوراً على الغطاء، وعلامة مائية أصلية، وباركود مطبوع بوضوح مع تاريخ الإنتاج والانتهاء أسفل العبوة.
               <br><br>
               <a href="./assets/verify-barcode-tight.webp" data-fancybox="faq-verify" style="display: inline-block; margin-top: 4px;">
                 <img src="./assets/verify-barcode-tight.webp" alt="الباركود الأصلي لمنتج كارسيل" loading="lazy" decoding="async"
@@ -4323,7 +4385,7 @@
   <section class="closing-burgundy-band">
     <div class="container">
       <h2>جاهزة تبدئي السنة الجديدة بشعر أنعم وأقوى؟</h2>
-      <p>عروض رأس السنة متاحة لفترة محدودة مع الشحن المجاني عند طلب 2 أو 3 بوكس والدفع بعد المعاينة.</p>
+      <p>خصومات رأس السنة متاحة لفترة محدودة — شحن مجاني عند طلب باقة 2 أو 3 بوكس.</p>
       <button type="button" class="btn btn-inverse-white" onclick="selectHeroOffer(2)">
         اطلبي عرض رأس السنة الآن
       </button>
