@@ -2865,13 +2865,20 @@
 
     .promo-bar {
       background: #6B1D2B;
-      color: #FFFFFF;
-      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 13px;
       font-weight: 500;
-      min-height: 38px;
-      padding: 6px 14px;
+      line-height: 1.3;
+      min-height: 34px;
+      padding: 6px 12px;
       box-shadow: none;
       border: 0;
+      white-space: nowrap;
+      gap: 8px;
+    }
+    .promo-bar-sep {
+      opacity: 0.5;
+      font-weight: 400;
     }
 
     header {
@@ -3647,6 +3654,7 @@
     }
 
     @media (max-width: 900px) {
+      .promo-bar { font-size: 12px !important; min-height: 32px !important; padding: 5px 10px !important; }
       .nav-links { display: none; }
       .hero { padding: 18px 0 28px; }
       h1, .hero-title { font-size: 28px !important; line-height: 1.38 !important; }
@@ -3682,7 +3690,11 @@
 </head>
 
 <body>
-  <div class="promo-bar">عروض رأس السنة: خصم حتى 850 ج.م على مجموعة كارسيل الأصلية + شحن مجاني عند طلب 2 أو 3 بوكس</div>
+  <div class="promo-bar">
+    <span>عروض رأس السنة</span>
+    <span class="promo-bar-sep">|</span>
+    <span>خصم حتى 850 ج.م + شحن مجاني</span>
+  </div>
   <!-- HEADER -->
   <header>
     <div class="container">
