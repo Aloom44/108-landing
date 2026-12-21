@@ -39,10 +39,10 @@
       src="https://www.facebook.com/tr?id=25914318858170088&ev=PageView&noscript=1" /></noscript>
   <!-- End Meta Pixel Code -->
 
-  <!-- Google Fonts: Cairo & IBM Plex Sans Arabic -->
+  <!-- Google Fonts: Readex Pro (Modern Luxury Arabic Retail Typography) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- SweetAlert2 -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -74,11 +74,10 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-        sans-serif;
+      font-family: 'Readex Pro', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text-main);
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
     img {
@@ -2798,14 +2797,33 @@
       --radius-md: 10px;
       --shadow-soft: 0 4px 20px rgba(35, 23, 16, 0.05);
     }
+    body,
+    button,
+    input,
+    select,
+    textarea,
+    .swal2-popup,
+    .swal2-title,
+    .swal2-html-container,
+    .swal2-confirm,
+    .swal2-cancel {
+      font-family: 'Readex Pro', system-ui, -apple-system, sans-serif !important;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
     body {
-      font-family: 'IBM Plex Sans Arabic', 'Cairo', system-ui, -apple-system, sans-serif;
       background: #FAF8F5;
       color: #231710;
-      -webkit-font-smoothing: antialiased;
+      font-weight: 400;
+      line-height: 1.75;
     }
     h1, h2, h3, h4, .btn, .offer-title, .offer-cta, .faq-q {
-      font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+      font-family: 'Readex Pro', system-ui, -apple-system, sans-serif !important;
+      font-weight: 700;
+    }
+    strong, b {
+      font-weight: 600;
     }
     .promo-bar {
       background: #8B1818;
@@ -2893,16 +2911,16 @@
       background: #C59B27;
     }
     .hero-title {
-      font-size: 32px;
-      font-weight: 800;
-      line-height: 1.35;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.42;
       color: #1F140E;
       margin-bottom: 14px;
     }
     .hero-sub {
-      font-size: 15.5px;
+      font-size: 15px;
       color: #57483F;
-      line-height: 1.8;
+      line-height: 1.85;
       font-weight: 400;
       margin-bottom: 18px;
     }
@@ -2920,9 +2938,8 @@
       gap: 8px;
     }
     .hero-offer-strip strong {
-      font-family: 'Cairo', sans-serif;
-      font-size: 15px;
-      font-weight: 800;
+      font-size: 14.5px;
+      font-weight: 700;
       color: #231710;
     }
     .hero-offer-strip span {
@@ -3012,7 +3029,7 @@
 
     /* الأقسام والكروت */
     .sec { padding: 48px 0; }
-    .sec-title { font-size: 26px; font-weight: 800; color: #1F140E; margin-bottom: 8px; }
+    .sec-title { font-size: 24px; font-weight: 700; color: #1F140E; margin-bottom: 8px; line-height: 1.4; }
     .sec-sub { font-size: 14.5px; color: #66584E; margin-bottom: 28px; }
     .ba-benefit { align-items: center; gap: 10px; font-size: 15px; color: #2D2018; }
     .verify-card {
@@ -3076,7 +3093,7 @@
       font-size: 11px;
       font-weight: 700;
     }
-    .offer-price-new { font-size: 26px !important; color: #1F140E; font-family: 'Cairo', sans-serif; }
+    .offer-price-new { font-size: 25px !important; font-weight: 700 !important; color: #1F140E; font-variant-numeric: tabular-nums; }
     .offer-save { color: #8B1818; background: #F8EFEF; padding: 3px 10px; border-radius: 6px; font-size: 12px; }
     .offer-list { color: #4A3B32; font-weight: 500; font-size: 13px; }
     .offer-cta {
@@ -4565,7 +4582,7 @@
         Swal.fire({
           title: 'تم تسجيل طلبك بنجاح',
           html: `
-            <div style="text-align: right; padding: 8px 4px; font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif; color: #231710;">
+            <div style="text-align: right; padding: 8px 4px; font-family: 'Readex Pro', sans-serif; color: #231710;">
               <div style="background: #FAF8F5; border: 1px solid #E5DDD0; padding: 12px; border-radius: 8px; margin-bottom: 14px; text-align: center;">
                 <span style="font-size: 13px; color: #66584E;">رقم الطلب المرجعي</span>
                 <strong style="font-size: 20px; color: #8B1818; display: block; letter-spacing: 0.5px; margin-top: 2px;">#${lgxEsc(effectiveOrderId)}</strong>
